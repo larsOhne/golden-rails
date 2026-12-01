@@ -206,6 +206,15 @@ def legs():
     sig_gen = dict(zip(sig.node_id, sig.gen))
     way_nodes = df.node_ids.to_numpy()
     g = G._graph(False)
+    box = pd.read_parquet(RAW / "osm" / "signalboxes_de.parquet")
+    bt = box["railway:signal_box"].fillna("").str.lower()
+    box["btype"] = np.select([bt.str.contains("electronic|estw|digital"), bt.str.contains("electric|relay|track_diagram"),
+                              bt.str.contains("mechanical")], ["electronic", "relay", "mechanical"], "")
+    box = box[box.btype != ""]
+    from scipy.spatial import cKDTree
+    box_xy = np.c_[xy(box.lat.values, box.lon.values)]
+    btree = cKDTree(box_xy)
+    btypes = box.btype.to_numpy()
     rows = []
     for i, r in enumerate(agg.itertuples()):
         ca, cb = coord(r.eva_a, r.a), coord(r.eva_b, r.b)
@@ -243,13 +252,17 @@ def legs():
                     cnt[gname] += 1
         sub = df.iloc[list(ways)]
         L = sub.length_km.sum()
+        bc = {"mechanical": 0, "relay": 0, "electronic": 0}
+        for p in (axy, bxy):
+            for k in btree.query_ball_point(p, 2.0):
+                bc[btypes[k]] += 1
         rows.append({"key": r.key, "km": float(dist[best]), "km_ways": L, "straight_km": straight,
                      "trains_day": r.trains_day, "days": r.days, "share_FV": r.share_FV, "share_S": r.share_S,
                      "run_min": r.run_min,
                      "electrified": float((sub.is_el * sub.length_km).sum() / L) if L > 0 else np.nan,
                      "speed": float(np.nanmedian(sub.speed)) if len(sub) else np.nan,
                      "etcs_lzb": float(((sub.is_etcs | sub.is_lzb) * sub.length_km).sum() / L) if L > 0 else np.nan,
-                     **{f"n_{k}": v for k, v in cnt.items()}})
+                     **{f"n_{k}": v for k, v in cnt.items()}, **{f"box_{k}": v for k, v in bc.items()}})
         if i % 500 == 0:
             print(f"{i}/{len(agg)}", flush=True)
     out = pd.DataFrame(rows)
