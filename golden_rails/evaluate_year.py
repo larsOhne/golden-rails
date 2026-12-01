@@ -86,7 +86,13 @@ def _init(dm_dict):
 
 
 def _scenario(task):
-    sid, changes, per_month, seed0 = task
+    sid, changes, per_month, seed0 = task[:4]
+    dm = _W["dm"]
+    if len(task) > 4 and task[4]:          # disruption-model overrides (delay budget, levers)
+        import copy
+        dm = copy.copy(dm)
+        for k, v in task[4].items():
+            setattr(dm, k, dict(v) if isinstance(v, dict) else v)
     soft = "tt:soft" in changes
     ch = ";".join(op for op in changes.split(";") if op and op != "tt:soft")
     runs, added, route_km, replanned = [], 0.0, 0.0, 0
@@ -100,7 +106,7 @@ def _scenario(task):
         info = plan_timetable(net, trains, _W[(m, soft)])
         replanned += info["n_replanned"]
         for k in range(per_month):
-            r = simulate_day(net, trains, _W["dm"], seed0 + 1000 * mi + k)
+            r = simulate_day(net, trains, dm, seed0 + 1000 * mi + k)
             runs.append({x: r[x] for x in METRICS})
     return {"id": sid, "runs": runs, "added_track_km": added, "n_replanned": replanned}
 
@@ -109,8 +115,9 @@ CKPT = RES / "ckpt"
 
 
 def _key(task):
-    sid, changes, per_month, seed0 = task
-    return f"{sid}|{changes}|{per_month}|{seed0}"
+    sid, changes, per_month, seed0 = task[:4]
+    extra = f"|{json.dumps(task[4], sort_keys=True)}" if len(task) > 4 and task[4] else ""
+    return f"{sid}|{changes}|{per_month}|{seed0}{extra}"
 
 
 def run_many(tasks, procs=4, dm=None, ckpt="default"):

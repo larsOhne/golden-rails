@@ -232,6 +232,12 @@ class DisruptionModel:
     median_breakdown: float = 40.0      # min a broken-down train blocks its track
     scale: float = 1.0                  # global multiplier on exogenous train delays
     f_fail: float = 1.0                 # global multiplier on vehicle failures (lever / sensitivity)
+    # levers of the delay budget (1 = calibrated today)
+    f_entry: float = 1.0                # probability of a late start / late entry of modelled trains
+    f_bg: float = 1.0                   # same for background trains (calls at a single model node)
+    f_seg_pos: float = 1.0              # positive corridor extra delay (slow orders, construction, unmodelled)
+    f_app_pos: float = 1.0              # positive station approach delay
+    f_turn: float = 1.0                 # delay passed on through vehicle turnarounds
 
     def __post_init__(self):
         # observed national entry statistics, used to rescale node-specific values
@@ -339,7 +345,7 @@ def _sample_entry_delay(dm, rng, node, cat):
     en = dm.entry_node.get((node, cat))
     p0 = dm.p_origin.get(cat, 0.0)
     p_in = p0 * en[0] / dm._p_obs.get(cat, p0) if en and p0 > 0 else p0
-    if rng.random() >= min(p_in, 0.99):
+    if rng.random() >= min(p_in * dm.f_bg, 0.99):
         return 0.0
     emp = dm.origin_empirical.get(cat)
     if emp:
@@ -935,7 +941,7 @@ def simulate_day(net: Network, trains: list[Train], dm: DisruptionModel, seed: i
         p_in = p0 * en[0] / dm._p_obs.get(tr.ttype, p0) if en else p0   # keeps lever scaling of p_origin
         if tr.pred is not None:
             p_in *= dm.p_pred_scale.get(tr.ttype, 1.0)
-        if rng.random() < min(p_in, 0.99):
+        if rng.random() < min(p_in * dm.f_entry, 0.99):
             emp = dm.origin_empirical.get(tr.ttype)
             if emp:
                 mag = en[1] / dm._mean_obs[tr.ttype] if en and tr.ttype in dm._mean_obs else 1.0
@@ -1019,7 +1025,7 @@ def simulate_day(net: Network, trains: list[Train], dm: DisruptionModel, seed: i
         ptr = trains[tr.pred]
         p_plan_arr = ptr.plan_arr[-1] if ptr.plan_arr else ptr.sched_arr
         buf = max(0.0, p0 - p_plan_arr - fleet.MIN_TURN[tr.ttype])
-        return p0 + max(0.0, p_dl - buf - dm.turn_recovery.get(tr.ttype, 0.0))
+        return p0 + dm.f_turn * max(0.0, p_dl - buf - dm.turn_recovery.get(tr.ttype, 0.0))
 
     while pq:
         t, idx, i = heapq.heappop(pq)
@@ -1089,8 +1095,10 @@ def simulate_day(net: Network, trains: list[Train], dm: DisruptionModel, seed: i
                 ready = max(td, plan_entry[0])
         ract = r * max(0.97, 1.0 + rng.gauss(0, dm.run_sd))
         m_extra = (dm.seg_extra if tr.ttype == "FV" else dm.seg_extra_reg).get((sid, d), 0.0)
+        if m_extra > 0:
+            m_extra *= dm.f_seg_pos
         nbk = net.segments[sid].n_blocks()
-        if m_extra > 0:   # slow orders / construction on this corridor (calibrated, per block)
+        if m_extra > 1e-9:   # slow orders / construction on this corridor (calibrated, per block)
             if rng.random() < SEG_EXTRA_P:
                 ract += rng.expovariate(SEG_EXTRA_P * nbk / m_extra)
         elif m_extra < 0:  # trains run faster than modelled (larger real recovery margin)
@@ -1189,6 +1197,8 @@ def simulate_day(net: Network, trains: list[Train], dm: DisruptionModel, seed: i
             dwell = DWELL[tr.ttype] + ext
             app = dm.node_approach.get((end_node, tr.ttype), 0.0) if tr.ttype != "GV" else 0.0
             if app > 0:
+                app *= dm.f_app_pos
+            if app > 1e-9:
                 if rng.random() < APPROACH_P:
                     tx += rng.expovariate(APPROACH_P / app)
             elif app < 0 and plan_arr[i] < math.inf:
