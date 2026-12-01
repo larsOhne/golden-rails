@@ -68,6 +68,7 @@ class Segment:
     f_fv: float = 1.0    # running-time factor calibrated on GTFS (long-distance)
     f_reg: float = 1.0   # running-time factor calibrated on GTFS (regional / S-Bahn)
     etcs_only_base: bool = False   # ETCS-only today (trains running here today are equipped)
+    fault_mult: float = 1.0        # infrastructure fault rate relative to the network mean (signalling age)
 
     def __post_init__(self):
         if not self.nb:
@@ -103,6 +104,7 @@ class Network:
     fitted: set = field(default_factory=set)          # fleet groups retro-fitted with ETCS
     reserves: dict = field(default_factory=dict)      # (node, group) -> hot reserve train sets
     bg_file: str | None = None                        # background calls (single-node trains) of the timetable
+    fault_new: float = 1.0                            # fault multiplier of a corridor with electronic interlocking
 
     def __post_init__(self):
         self.rebuild()
@@ -115,7 +117,8 @@ class Network:
 
     def copy(self) -> "Network":
         return Network(self.nodes, copy.deepcopy(self.segments), node_cap=copy.deepcopy(self.node_cap),
-                       fitted=set(self.fitted), reserves=dict(self.reserves), bg_file=self.bg_file)
+                       fitted=set(self.fitted), reserves=dict(self.reserves), bg_file=self.bg_file,
+                       fault_new=self.fault_new)
 
     # ------------------------------------------------------------------
     def run_minutes(self, seg: Segment, ttype: str, train_vmax: float | None = None) -> float:
@@ -176,13 +179,16 @@ class Network:
                 # new infrastructure is built with ETCS (constant cost, in capex)
                 self.segments[sid] = Segment(
                     sid, a, b, float(length), int(tracks), float(vmax),
-                    frozenset(types.split("|")), 0.0, etcs=True, note="candidate", new=True)
+                    frozenset(types.split("|")), 0.0, etcs=True, note="candidate", new=True,
+                    fault_mult=self.fault_new)
                 added_track_km += float(length) * int(tracks)
             elif parts[0] == "tracks":
                 _, sid, n = parts
                 seg = self.segments[sid]
                 n = int(n)
                 added_track_km += seg.length * max(0, n - seg.tracks)
+                if n > seg.tracks:      # added tracks come with electronic interlocking
+                    seg.fault_mult = (seg.tracks * seg.fault_mult + (n - seg.tracks) * self.fault_new) / n
                 seg.tracks = n
             elif parts[0] == "etcs":            # ETCS L2 alongside the lineside signals
                 self.segments[parts[1]].etcs = True
@@ -200,6 +206,8 @@ class Network:
                 self.node_cap[parts[1]].groups += int(parts[2])
             elif parts[0] == "netcs":           # ETCS in the node
                 self.node_cap[parts[1]].etcs = True
+            elif parts[0] == "lst":             # lst:<segment>: relay / mechanical interlocking replaced (ESTW/DSTW)
+                self.segments[parts[1]].fault_mult = self.fault_new
             else:
                 raise ValueError(op)
         self.rebuild()
@@ -247,7 +255,35 @@ def load_network(data_dir: Path = DATA, runtime: bool = True) -> Network:
             if r["segment"] in segs:
                 segs[r["segment"]].f_fv = float(r["factor_fv"])
                 segs[r["segment"]].f_reg = float(r["factor_reg"])
-    return Network(nodes, segs, node_cap=load_node_capacity(data_dir, nodes, segs))
+    net = Network(nodes, segs, node_cap=load_node_capacity(data_dir, nodes, segs))
+    load_fault_rates(net, data_dir)
+    return net
+
+
+# incident rate of relay / mechanical signalling relative to electronic interlocking, estimated from DB delay
+# data and OSM (infra_failures.fit, negative binomial, signal-based): relay 1.37 (1.12-1.66), mechanical 1.9 (n.s.)
+FAULT_RR = {"relay": float(os.environ.get("GR_FAULT_RR_RELAY", 1.37)),
+            "mechanical": float(os.environ.get("GR_FAULT_RR_MECH", 1.9))}
+
+
+def load_fault_rates(net: "Network", data_dir: Path = DATA):
+    """Per-corridor infrastructure fault multiplier from its signalling generation (data/segment_technology.csv),
+    normalised so that the track-km weighted mean stays 1 (the calibrated national rate is unchanged)."""
+    f = data_dir / "segment_technology.csv"
+    if not f.exists():
+        return
+    t = pd.read_csv(f).set_index("segment")
+    raw, w = {}, {}
+    for s in net.segments.values():
+        if s.id in t.index and t.loc[s.id, "n_signals"] >= 5:
+            r = t.loc[s.id]
+            raw[s.id] = 1 + (FAULT_RR["relay"] - 1) * r.sh_relay + (FAULT_RR["mechanical"] - 1) * r.sh_mechanical
+        w[s.id] = s.length * s.tracks
+    mean_known = sum(raw[k] * w[k] for k in raw) / sum(w[k] for k in raw)
+    norm = sum((raw.get(k, mean_known)) * w[k] for k in w) / sum(w.values())
+    for s in net.segments.values():
+        s.fault_mult = raw.get(s.id, mean_known) / norm
+    net.fault_new = 1.0 / norm
 
 
 def load_node_capacity(data_dir: Path, nodes, segs) -> dict:

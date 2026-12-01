@@ -74,7 +74,8 @@ def trips_of_month(df):
     """Per line: trips, fully cancelled trips and trips cancelled on the way (tail of the run cancelled)."""
     canc = (df.arrival_is_canceled.fillna(False) | df.departure_is_canceled.fillna(False)).values
     d = pd.DataFrame({"trip": df.trip.values, "line": df.line.values, "cat": df.cat.values, "canc": canc,
-                      "dep": df.departure_planned_time.values, "arr": df.arrival_planned_time.values})
+                      "dep": df.departure_planned_time.values, "arr": df.arrival_planned_time.values,
+                      "st": df.station_name.astype(str).values})
     g = d.groupby("trip", sort=False)
     mono = (g.canc.cummax() == d.canc)
     t = pd.DataFrame({"line": g.line.first(), "cat": g.cat.first(), "stops": g.size(),
@@ -83,9 +84,21 @@ def trips_of_month(df):
                       "dur": (g.arr.max() - g.dep.min()).dt.total_seconds() / 60})
     t["tail_cancel"] = ~t.first_c & t.last_c & t.mono & ~t.all_c
     t["full_cancel"] = t.all_c
-    return t.groupby(["line", "cat"], observed=True).agg(
+    # where a tail-cancelled run was cut: last served stop -> first cancelled stop
+    same = np.r_[False, d.trip.values[1:] == d.trip.values[:-1]]
+    prev_c = np.r_[False, d.canc.values[:-1]]
+    cut = same & d.canc.values & ~prev_c
+    ic = np.flatnonzero(cut)
+    cuts = pd.DataFrame({"trip": d.trip.values[ic], "a": d.st.values[ic - 1], "b": d.st.values[ic],
+                         "t": d.dep.values[ic - 1]})
+    cuts = cuts[cuts.trip.isin(t.index[t.tail_cancel])].drop_duplicates("trip")
+    cuts["key"] = np.where(cuts.a < cuts.b, cuts.a + "|" + cuts.b, cuts.b + "|" + cuts.a)
+    cuts["hour"] = pd.to_datetime(cuts.t).dt.floor("h")
+    cuts = cuts.join(t[["line", "cat"]], on="trip")
+    agg = t.groupby(["line", "cat"], observed=True).agg(
         trips=("stops", "size"), stops=("stops", "sum"), trip_min=("dur", "sum"),
         full_cancel=("full_cancel", "sum"), tail_cancel=("tail_cancel", "sum")).reset_index()
+    return agg, cuts
 
 
 def legs_of_month(month, trip_stats=None):
@@ -150,7 +163,15 @@ def events_of_month(month):
                                                             legs_obs=("gain", "count")).reset_index()
     vv = v.groupby(["line", "cat"], observed=True).agg(veh_events=("gain", "size"),
                                                        veh_delay=("gain", "sum")).reset_index()
-    lines = lines.merge(vv, on=["line", "cat"], how="left").merge(ts[0], on=["line", "cat"], how="left")
+    agg, cuts = ts[0]
+    # tail cancellations at a stretch with an infrastructure incident in that hour (or the hour before) are
+    # attributed to the infrastructure, the rest to the vehicle (or staff)
+    inc = set(zip(h.key, h.hour)) | set(zip(h.key, h.hour + pd.Timedelta("1h")))
+    cuts["infra"] = [(k, hr) in inc for k, hr in zip(cuts.key, cuts.hour)]
+    ci = cuts.groupby(["line", "cat"], observed=True).infra.sum().rename("tail_infra").reset_index()
+    agg = agg.merge(ci, on=["line", "cat"], how="left").fillna({"tail_infra": 0})
+    agg["tail_clean"] = agg.tail_cancel - agg.tail_infra
+    lines = lines.merge(vv, on=["line", "cat"], how="left").merge(agg, on=["line", "cat"], how="left")
     lines = lines.fillna({"veh_events": 0, "veh_delay": 0})
     lines["month"] = month
     lines["line"] = lines.line.astype(str)
@@ -161,7 +182,7 @@ def events():
     OUT.mkdir(parents=True, exist_ok=True)
     for m in YEAR:
         f = OUT / f"events_{m}.parquet"
-        if f.exists():
+        if (OUT / f"lines_{m}.parquet").exists():
             continue
         ev, expo, lines = events_of_month(m)
         lines.to_parquet(OUT / f"lines_{m}.parquet", index=False)
@@ -455,7 +476,8 @@ def vehicle_fit():
     li = li[li.fi.notna()]
     g = li.groupby("fi").agg(run_min=("run_min", "sum"), legs=("legs_obs", "sum"), veh=("veh_events", "sum"),
                              veh_delay=("veh_delay", "sum"), trips=("trips", "sum"), full=("full_cancel", "sum"),
-                             n_tail=("tail_cancel", "sum"), cat=("cat", "first"))
+                             n_tail=("tail_cancel", "sum"),
+                             tail_clean=("tail_clean", "sum"), cat=("cat", "first"))
     d = fleet.join(g, how="inner")
     d = d[d.trips > 500].copy()
     d["age"] = 2026 - d.build_year_typical
@@ -464,7 +486,8 @@ def vehicle_fit():
     d["tail_per_1000"] = 1000 * d.n_tail / d.trips
     d["full_per_1000"] = 1000 * d.full / d.trips
     res = {"n_lines": int(len(d))}
-    for y, expo in (("veh", "run_min"), ("n_tail", "trips"), ("full", "trips")):
+    d["tail_clean"] = d.tail_clean.round()
+    for y, expo in (("veh", "run_min"), ("n_tail", "trips"), ("tail_clean", "trips"), ("full", "trips")):
         for spec, data in (("all", d), ("high_medium", d[d.confidence.isin(["high", "medium"])])):
             m = smf.glm(f"{y} ~ age + C(traction) + C(cat)", data, family=sm.families.NegativeBinomial(alpha=0.5),
                         offset=np.log(data[expo])).fit(cov_type="HC1")
@@ -477,7 +500,8 @@ def vehicle_fit():
     d["age_band"] = pd.cut(d.age, [0, 5, 10, 15, 20, 40], labels=["≤5", "6–10", "11–15", "16–20", ">20"])
     band = d.groupby("age_band", observed=True).apply(lambda x: pd.Series({
         "lines": len(x), "veh_per_mio_min": 1e6 * x.veh.sum() / x.run_min.sum(),
-        "tail_per_1000": 1000 * x.n_tail.sum() / x.trips.sum(), "full_per_1000": 1000 * x.full.sum() / x.trips.sum()}))
+        "tail_per_1000": 1000 * x.n_tail.sum() / x.trips.sum(),
+        "tail_clean_per_1000": 1000 * x.tail_clean.sum() / x.trips.sum(), "full_per_1000": 1000 * x.full.sum() / x.trips.sum()}))
     print(band.round(2).to_string())
     res["bands"] = band.reset_index().astype({"age_band": str}).to_dict("records")
     (RES / "vehicle_failure_rates.json").write_text(json.dumps(res, indent=2, default=float))

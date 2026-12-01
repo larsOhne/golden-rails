@@ -846,7 +846,7 @@ def sample_incidents(net: Network, dm: DisruptionModel, seed: int):
             inc.append(("full", s.id, min(nb - 1, int(pos * nb)), None, t0, t0 + dur))
         for k in range(s.tracks):
             rng = random.Random(crc(seed, "track", s.id, k))
-            n = _poisson(rng, dm.rate_track_fault * s.length)
+            n = _poisson(rng, dm.rate_track_fault * s.length * s.fault_mult)
             for _ in range(n):
                 pos = rng.random()
                 t0 = 240 + rng.random() * 1200
