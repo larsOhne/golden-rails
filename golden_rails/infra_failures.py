@@ -349,5 +349,51 @@ def fit(min_signals=3):
     return res, d
 
 
+def residual_fit():
+    """Unexplained delay of the calibrated simulation (corridor extra delay, per direction and train class)
+    regressed on the signalling generation of the corridor.
+
+    Target: extra minutes per 100 km (calibrated ``extra_min`` for ICE/IC, ``extra_reg`` for regional), so that
+    long corridors are comparable. Controls: traffic per track, number of tracks, urban share, ETCS/LZB share.
+    Corridors whose calibrated value is exactly 0 carried no information in the calibration and are dropped.
+    """
+    import statsmodels.formula.api as smf
+
+    from .network import load_network
+    from .sim import build_trains, month_timetable
+
+    cal = pd.read_csv(ROOT / "data" / "segment_delay_calibration.csv")
+    tech = pd.read_csv(ROOT / "data" / "segment_technology.csv")
+    seg = pd.read_csv(ROOT / "data" / "segments.csv")
+    net = load_network()
+    tt, bg = month_timetable("2026-05")
+    net.bg_file = str(bg)
+    use = {}
+    for tr in build_trains(net, tt_file=tt):
+        for st in tr.steps:
+            use[st[0]] = use.get(st[0], 0) + 1
+    seg["trains_day"] = seg.id.map(use).fillna(0)
+    d = cal.merge(tech, on="segment").merge(seg[["id", "length_km", "tracks", "urban_share", "trains_day", "etcs"]],
+                                            left_on="segment", right_on="id")
+    d = d[d.n_signals >= 5].copy()
+    d["per_track"] = np.log1p(d.trains_day / d.tracks)
+    d["log_tracks"] = np.log(d.tracks)
+    out = {}
+    for col, name in (("extra_min", "FV"), ("extra_reg", "regional")):
+        x = d[d[col] != 0].copy()
+        x["y"] = 100 * x[col] / x.length_km
+        m = smf.wls("y ~ sh_mechanical + sh_relay + per_track + log_tracks + urban_share + etcs", x,
+                    weights=x.length_km).fit(cov_type="HC1")
+        ci = m.conf_int()
+        out[name] = {k: {"coef_min_per_100km": float(m.params[k]), "lo": float(ci.loc[k, 0]),
+                         "hi": float(ci.loc[k, 1]), "p": float(m.pvalues[k])} for k in ("sh_mechanical", "sh_relay")}
+        out[name]["n"] = int(len(x))
+        out[name]["r2"] = float(m.rsquared)
+        print(name, m.summary().tables[1], f"n={len(x)} R2={m.rsquared:.2f}")
+    (RES / "infra_residual_fit.json").write_text(json.dumps(out, indent=2))
+    return out, d
+
+
 if __name__ == "__main__":
-    {"events": events, "legs": legs, "fit": fit, "segments": segment_technology}[sys.argv[1]]()
+    {"events": events, "legs": legs, "fit": fit, "segments": segment_technology,
+     "residual": residual_fit}[sys.argv[1]]()
