@@ -35,11 +35,12 @@ OUT = ROOT / "data" / "infra_failures"
 RES = ROOT / "results"
 MIN_GAIN = 5.0          # min lost between two consecutive stations
 MIN_TRAINS = 2          # different trains in the same hour
-MIN_DAY_TRAINS = 8      # stretches with fewer trains per day are dropped (no detection power)
+MIN_DAY_TRAINS = 8
+VEH_GAIN = 10.0         # min lost by a single train on a stretch: vehicle-like event      # stretches with fewer trains per day are dropped (no detection power)
 
 
 def _load(month):
-    cols = ["station_name", "eva", "train_type", "train_number", "train_line_station_num", "id",
+    cols = ["station_name", "eva", "train_type", "train_number", "train_line_station_num", "id", "line_number",
             "arrival_planned_time", "arrival_change_time", "departure_planned_time", "departure_change_time",
             "arrival_is_canceled", "departure_is_canceled", "is_replacement_train", "is_additional_stop"]
     df = pq.read_table(RAW / "delays" / f"data-{month}.parquet", columns=cols).to_pandas()
@@ -48,8 +49,9 @@ def _load(month):
     df = df[df.cat != "DROP"]
     df["trip"] = df["id"].str.rsplit("-", n=1).str[0].astype("category").cat.codes
     df["train"] = (df.train_type + df.train_number.astype(str)).astype("category").cat.codes
-    df = df.drop(columns=["id", "train_number", "is_replacement_train", "is_additional_stop"])
-    for c in ("station_name", "eva", "cat", "train_type"):
+    df["line"] = (df.train_type.astype(str) + " " + df.line_number.fillna("").astype(str)).str.strip()
+    df = df.drop(columns=["id", "train_number", "line_number", "is_replacement_train", "is_additional_stop"])
+    for c in ("station_name", "eva", "cat", "train_type", "line"):
         df[c] = df[c].astype("category")
     df["arr_delay"] = (df.arrival_change_time.fillna(df.arrival_planned_time)
                        - df.arrival_planned_time).dt.total_seconds() / 60
@@ -57,12 +59,39 @@ def _load(month):
                        - df.departure_planned_time).dt.total_seconds() / 60
     df.loc[df.arrival_is_canceled.fillna(False), "arr_delay"] = np.nan
     df.loc[df.departure_is_canceled.fillna(False), "dep_delay"] = np.nan
-    return df.sort_values(["trip", "train_line_station_num"])
+    df = df.sort_values(["trip", "train_line_station_num"])
+    # line identity: product/line plus the end stations of the run (S1 exists in many cities, ICE has no line)
+    g = df.groupby("trip", sort=False).station_name
+    ends = pd.DataFrame({"f": g.first().astype(str), "l": g.last().astype(str)})
+    pair = np.where(ends.f < ends.l, ends.f + " – " + ends.l, ends.l + " – " + ends.f)
+    lk = pd.Series(pair, index=ends.index)
+    df["line"] = (df.line.astype(str) + " | " + df.trip.map(lk)).astype("category")
+    return df
 
 
-def legs_of_month(month):
+def trips_of_month(df):
+    """Per line: trips, fully cancelled trips and trips cancelled on the way (tail of the run cancelled)."""
+    canc = (df.arrival_is_canceled.fillna(False) | df.departure_is_canceled.fillna(False)).values
+    d = pd.DataFrame({"trip": df.trip.values, "line": df.line.values, "cat": df.cat.values, "canc": canc,
+                      "dep": df.departure_planned_time.values, "arr": df.arrival_planned_time.values})
+    g = d.groupby("trip", sort=False)
+    mono = (g.canc.cummax() == d.canc)
+    t = pd.DataFrame({"line": g.line.first(), "cat": g.cat.first(), "stops": g.size(),
+                      "first_c": g.canc.first(), "last_c": g.canc.last(), "all_c": g.canc.all(),
+                      "mono": mono.groupby(d.trip, sort=False).all(),
+                      "dur": (g.arr.max() - g.dep.min()).dt.total_seconds() / 60})
+    t["tail_cancel"] = ~t.first_c & t.last_c & t.mono & ~t.all_c
+    t["full_cancel"] = t.all_c
+    return t.groupby(["line", "cat"], observed=True).agg(
+        trips=("stops", "size"), stops=("stops", "sum"), trip_min=("dur", "sum"),
+        full_cancel=("full_cancel", "sum"), tail_cancel=("tail_cancel", "sum")).reset_index()
+
+
+def legs_of_month(month, trip_stats=None):
     """One row per train and stretch between two consecutive stops."""
     df = _load(month)
+    if trip_stats is not None:
+        trip_stats.append(trips_of_month(df))
     df = df.drop(columns=["arrival_change_time", "departure_change_time", "arrival_is_canceled",
                           "departure_is_canceled", "train_type"])
     same = df.trip.values[1:] == df.trip.values[:-1]
@@ -74,7 +103,7 @@ def legs_of_month(month):
     leg = pd.DataFrame({
         "a": a.station_name.astype(str).values, "b": b.station_name.astype(str).values,
         "eva_a": a.eva.astype(str).values, "eva_b": b.eva.astype(str).values,
-        "train": a.train.values, "cat": a.cat.astype(str).values,
+        "train": a.train.values, "cat": a.cat.astype(str).values, "line": a.line.astype(str).values,
         "t": a.departure_planned_time.values, "run_min": run.values,
         "gain": b.arr_delay.values - a.dep_delay.values})
     del df, a, b
@@ -85,7 +114,9 @@ def legs_of_month(month):
 
 
 def events_of_month(month):
-    leg = legs_of_month(month)
+    ts = []
+    leg = legs_of_month(month, ts)
+    leg["line"] = leg.line.astype("category")
     leg["day"] = leg.t.dt.normalize()
     leg["hour"] = leg.t.dt.floor("h")
     # exposure and characteristics per stretch
@@ -109,7 +140,20 @@ def events_of_month(month):
                                 gain_max=("gmax", "max")).reset_index(drop=True)
     ev["month"] = month
     expo["month"] = month
-    return ev, expo.reset_index()
+    # vehicle-like events: one train loses >= VEH_GAIN min on a stretch while no other train on that stretch
+    # loses >= MIN_GAIN min in the same hour (the stretch itself was fine)
+    cnt = hit.groupby(["key", "hour"], observed=True).train.nunique().rename("n_hit")
+    v = leg[leg.gain >= VEH_GAIN].join(cnt, on=["key", "hour"])
+    v = v[v.n_hit == 1]
+    lines = leg.groupby(["line", "cat"], observed=True).agg(legs=("gain", "size"), run_min=("run_min", "sum"),
+                                                            legs_obs=("gain", "count")).reset_index()
+    vv = v.groupby(["line", "cat"], observed=True).agg(veh_events=("gain", "size"),
+                                                       veh_delay=("gain", "sum")).reset_index()
+    lines = lines.merge(vv, on=["line", "cat"], how="left").merge(ts[0], on=["line", "cat"], how="left")
+    lines = lines.fillna({"veh_events": 0, "veh_delay": 0})
+    lines["month"] = month
+    lines["line"] = lines.line.astype(str)
+    return ev, expo.reset_index(), lines
 
 
 def events():
@@ -118,7 +162,8 @@ def events():
         f = OUT / f"events_{m}.parquet"
         if f.exists():
             continue
-        ev, expo = events_of_month(m)
+        ev, expo, lines = events_of_month(m)
+        lines.to_parquet(OUT / f"lines_{m}.parquet", index=False)
         ev.to_parquet(f, index=False)
         expo.to_parquet(OUT / f"exposure_{m}.parquet", index=False)
         print(f"{m}: {len(ev)} incidents on {expo.key.nunique()} stretches", flush=True)
