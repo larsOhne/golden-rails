@@ -1,0 +1,251 @@
+line,series,traction,build_year_first,build_year_typical,share,confidence,source,note
+S 7 | Ahrensfelde – Potsdam Hbf,S-Bahn Berlin BR 481,EMU,1996,2000,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_481,"S-Bahn Berlin: no fixed allocation; BR 481 dominant on Stadtbahn/Nord-Süd lines, BR 480 remnants"
+ICE | Berlin Hauptbahnhof – München Hbf,ICE 4 (BR 412),HST,2014,2019,dominant,medium,https://de.wikipedia.org/wiki/ICE_4,"VDE 8 Sprinter/ICE lines 28/29; ICE 4 dominant, ICE 3/3neo and ICE T also"
+S 3 | Hamburg-Neugraben – Pinneberg,S-Bahn Hamburg BR 490,EMU,2016,2019,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_490,"S-Bahn Hamburg: BR 490 (2018-) and BR 474 (1996-2001) mixed, no fixed allocation; Stade branch needs dual-system 474.3/490.1"
+S 1 | Poppenbüttel – Wedel (Holst),S-Bahn Hamburg BR 490,EMU,2016,2019,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_490,"S-Bahn Hamburg: BR 490 (2018-) and BR 474 (1996-2001) mixed, no fixed allocation; Stade branch needs dual-system 474.3/490.1"
+S 42 | Berlin Beusselstraße – Berlin Beusselstraße,S-Bahn Berlin BR 483/484,EMU,2016,2022,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_483,"Ring sub-network (Teilnetz Ring/Süd-Ost): new BR 483/484 dominant since 2021-23, BR 481 also"
+ICE | Hamburg-Altona – München Hbf,ICE 4 (BR 412),HST,2014,2019,dominant,medium,https://de.wikipedia.org/wiki/ICE_4,lines 18/25/28 Hamburg–München mostly ICE 4; some ICE 1 on line 25
+S 1 | Berlin-Wannsee – Oranienburg,S-Bahn Berlin BR 481,EMU,1996,2000,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_481,"S-Bahn Berlin: no fixed allocation; BR 481 dominant on Stadtbahn/Nord-Süd lines, BR 480 remnants"
+S 41 | Berlin Beusselstraße – Berlin Beusselstraße,S-Bahn Berlin BR 483/484,EMU,2016,2022,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_483,"Ring sub-network (Teilnetz Ring/Süd-Ost): new BR 483/484 dominant since 2021-23, BR 481 also"
+S 1 | Hamburg Airport (Flughafen) – Wedel (Holst),S-Bahn Hamburg BR 490,EMU,2016,2019,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_490,"S-Bahn Hamburg: BR 490 (2018-) and BR 474 (1996-2001) mixed, no fixed allocation; Stade branch needs dual-system 474.3/490.1"
+S 25 | Hennigsdorf (b Berlin) – Teltow Stadt,S-Bahn Berlin BR 481,EMU,1996,2000,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_481,"S-Bahn Berlin: no fixed allocation; BR 481 dominant on Stadtbahn/Nord-Süd lines, BR 480 remnants"
+S 2 | Filderstadt – Schorndorf,ET 430,EMU,2012,2013,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_430,"S-Bahn Stuttgart: ET 430 (97 units, 2012-) dominant, ET 423 (60 units, 1998-) mixed on all lines"
+ICE | Berlin Hauptbahnhof – Hamburg-Altona,ICE 4 (BR 412),HST,2014,2019,dominant,medium,https://de.wikipedia.org/wiki/ICE_4,"Hamburg–Berlin: ICE 4 dominant, ICE T and ICE 1 also"
+S 3 | Berlin-Spandau – Erkner,S-Bahn Berlin BR 481,EMU,1996,2000,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_481,"S-Bahn Berlin: no fixed allocation; BR 481 dominant on Stadtbahn/Nord-Süd lines, BR 480 remnants"
+S 2 | Bernau (b Berlin) – Blankenfelde (Kr Teltow-Fläming),S-Bahn Berlin BR 481,EMU,1996,2000,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_481,"S-Bahn Berlin: no fixed allocation; BR 481 dominant on Stadtbahn/Nord-Süd lines, BR 480 remnants"
+S 5 | Elbgaustraße – Hamburg-Neugraben,S-Bahn Hamburg BR 490,EMU,2016,2019,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_490,"S-Bahn Hamburg: BR 490 (2018-) and BR 474 (1996-2001) mixed, no fixed allocation; Stade branch needs dual-system 474.3/490.1"
+S 9 | Berlin-Spandau – Flughafen BER,S-Bahn Berlin BR 481,EMU,1996,2000,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_481,"S-Bahn Berlin: no fixed allocation; BR 481 dominant on Stadtbahn/Nord-Süd lines, BR 480 remnants"
+ICE | Berlin Ostbahnhof – Düsseldorf Hbf,ICE 2 (BR 402),HST,1996,1997,dominant,low,https://de.wikipedia.org/wiki/ICE_2,line 10 Berlin–Hannover–Hamm–Rhein/Ruhr: traditionally ICE 2 (split/join at Hamm); increasingly ICE 4
+ICE | Dortmund Hbf – München Hbf,ICE 3 (BR 403),HST,1999,2000,dominant,medium,https://de.wikipedia.org/wiki/ICE_3,"lines 41/42 via NBS Köln–Rhein/Main: ICE 3 (403/406/407), ICE 3neo (408) increasing"
+ICE | Hamburg-Altona – Karlsruhe Hbf,ICE 4 (BR 412),HST,2014,2019,dominant,medium,https://de.wikipedia.org/wiki/ICE_4,"line 20/22 Hamburg–Frankfurt–Karlsruhe/Basel: ICE 4 dominant, ICE 1 also"
+RE 1 | Aachen Hbf – Hamm (Westf) Hbf,Siemens Desiro HC (RRX),EMU,2017,2018,dominant,high,https://de.wikipedia.org/wiki/Rhein-Ruhr-Express,"RRX line, National Express; Desiro HC"
+S 1 | Bad Schandau – Meißen Triebischtal,BR 146 + Doppelstockwagen (S-Bahn Dresden),loco-hauled,2003,2006,dominant,medium,https://de.wikipedia.org/wiki/S-Bahn_Dresden,S-Bahn Dresden: BR 146 push-pull with Dosto; 
+S 1 | Rödermark-Ober Roden – Wiesbaden Hbf,ET 423,EMU,1998,2000,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_423,S-Bahn Rhein-Main: ET 423 (~100 units) and ET 430 (~91 units) mixed on all lines; no line-fixed allocation
+S 1 | Herrenberg – Kirchheim (Teck),ET 430,EMU,2012,2013,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_430,"S-Bahn Stuttgart: ET 430 (97 units, 2012-) dominant, ET 423 (60 units, 1998-) mixed on all lines"
+S 3 | Germersheim – Karlsruhe Hbf,ET 425 (425.2),EMU,1999,2003,dominant,high,https://de.wikipedia.org/wiki/S-Bahn_RheinNeckar,"S-Bahn RheinNeckar Los 1 (S1-S4, S33, S44): 91 ET 425 (refresh 2025-27)"
+S 5 | Berlin Westkreuz – Strausberg Nord,S-Bahn Berlin BR 481,EMU,1996,2000,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_481,"S-Bahn Berlin: no fixed allocation; BR 481 dominant on Stadtbahn/Nord-Süd lines, BR 480 remnants"
+ICE | Berlin Ostbahnhof – Köln Hbf,ICE 2 (BR 402),HST,1996,1997,dominant,low,https://de.wikipedia.org/wiki/ICE_2,line 10 Berlin–Hannover–Hamm–Rhein/Ruhr: traditionally ICE 2 (split/join at Hamm); increasingly ICE 4
+RE 6 | Köln/Bonn Flughafen – Minden (Westf),Siemens Desiro HC (RRX),EMU,2017,2018,dominant,high,https://de.wikipedia.org/wiki/Rhein-Ruhr-Express,"RRX line, National Express; Desiro HC"
+RE 6 | Hamburg-Altona – Westerland (Sylt),TRAXX P160 DE ME (BR 245) + Doppelstockwagen,loco-hauled,2013,2015,dominant,high,https://de.wikipedia.org/wiki/Marschbahn,Marschbahn: BR 245 + Bombardier Dosto (2005/06); new contract DB Regio Dec 2025-2034
+ICE | Berlin Ostbahnhof – Freiburg (Breisgau) Hbf,ICE 4 (BR 412),HST,2014,2019,dominant,medium,https://de.wikipedia.org/wiki/ICE_4,line 12 Berlin–Frankfurt–Basel: ICE 4 (earlier ICE 1)
+S 6 | Stuttgart Schwabstraße – Weil der Stadt,ET 430,EMU,2012,2013,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_430,"S-Bahn Stuttgart: ET 430 (97 units, 2012-) dominant, ET 423 (60 units, 1998-) mixed on all lines"
+S 1 | Berlin-Frohnau – Berlin-Wannsee,S-Bahn Berlin BR 481,EMU,1996,2000,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_481,"S-Bahn Berlin: no fixed allocation; BR 481 dominant on Stadtbahn/Nord-Süd lines, BR 480 remnants"
+S 1 | Blankenese – Poppenbüttel,S-Bahn Hamburg BR 490,EMU,2016,2019,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_490,"S-Bahn Hamburg: BR 490 (2018-) and BR 474 (1996-2001) mixed, no fixed allocation; Stade branch needs dual-system 474.3/490.1"
+RRB RE10 | Düsseldorf Hbf – Kleve,Alstom Coradia LINT 41 (BR 648),DMU,2000,2000,dominant,low,https://de.wikipedia.org/wiki/Alstom_Coradia_LINT,"Niers-Express, Rhein-Ruhr-Bahn (Transdev, ex-NWB); LINT 41 interim; CAF Civity BEMU ordered"
+S 2 | Dietzenbach Bahnhof – Niedernhausen (Taunus),ET 423,EMU,1998,2000,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_423,S-Bahn Rhein-Main: ET 423 (~100 units) and ET 430 (~91 units) mixed on all lines; no line-fixed allocation
+RRB S7 | Solingen Hbf – Wuppertal Hbf,Stadler FLIRT 3,EMU,2012,2013,dominant,medium,https://de.wikipedia.org/wiki/Stadler_FLIRT,"Der Müngstener, Rhein-Ruhr-Bahn (Transdev, ex-Abellio) FLIRT 3"
+S 1 | Homburg (Saar) Hbf – Osterburken,ET 425 (425.2),EMU,1999,2003,dominant,high,https://de.wikipedia.org/wiki/S-Bahn_RheinNeckar,"S-Bahn RheinNeckar Los 1 (S1-S4, S33, S44): 91 ET 425 (refresh 2025-27)"
+RE 4 | Aachen Hbf – Dortmund Hbf,Siemens Desiro HC (RRX),EMU,2017,2018,dominant,high,https://de.wikipedia.org/wiki/Rhein-Ruhr-Express,"RRX line, National Express; Desiro HC"
+RE 11 | Düsseldorf Hbf – Kassel-Wilhelmshöhe,Siemens Desiro HC (RRX),EMU,2017,2018,dominant,high,https://de.wikipedia.org/wiki/Rhein-Ruhr-Express,"RRX line, National Express; Desiro HC"
+RE 3 | München Hbf – Passau Hbf,Siemens Desiro HC,EMU,2017,2024,dominant,high,https://www.deutschebahn.com/de/presse/presse-regional/pr-muenchen-de/aktuell/presseinformationen/Neue-Zuege-fuer-den-Donau-Isar-Express-Mehr-Platz-und-Komfort-im-Stundentakt-13191552,Donau-Isar-Express: DB Desiro HC since Dec 2024
+RE 6 | Berlin Gesundbrunnen – Perleberg,Alstom Coradia LINT 41 (BR 648),DMU,2000,2010,dominant,low,https://de.wikipedia.org/wiki/Alstom_Coradia_LINT,Prignitz-Express DB Regio diesel (biofuel); LINT 41 assumed
+S 11 | Bergisch Gladbach – Düsseldorf Flughafen Terminal,ET 423,EMU,1998,2004,dominant,medium,https://de.wikipedia.org/wiki/S-Bahn_Köln,"S-Bahn Köln S11: ET 423 dominant, ET 422 also (DB 2025)"
+NWB RE18 | Osnabrück Hbf – Wilhelmshaven,Alstom Coradia LINT 41 (BR 648),DMU,2000,2007,dominant,medium,https://de.wikipedia.org/wiki/Alstom_Coradia_LINT,NordWestBahn LINT 41
+RE 5 | Friedrichsfeld (Niederrhein) – Koblenz Hbf,Siemens Desiro HC (RRX),EMU,2017,2018,dominant,high,https://de.wikipedia.org/wiki/Rhein-Ruhr-Express,"RRX line, National Express; Desiro HC"
+HLB RB75 | Aschaffenburg Hbf – Wiesbaden Hbf,Alstom Coradia Continental,EMU,2008,2011,dominant,low,https://de.wikipedia.org/wiki/Alstom_Coradia_Continental,HLB; Coradia Continental assumed
+S 46 | Berlin-Westend – Königs Wusterhausen,S-Bahn Berlin BR 483/484,EMU,2016,2022,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_483,"Ring sub-network (Teilnetz Ring/Süd-Ost): new BR 483/484 dominant since 2021-23, BR 481 also"
+RE 9 | Aachen Hbf – Siegen Hbf,BR 146 + Doppelstockwagen,loco-hauled,2001,2008,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_146,"Rhein-Sieg-Express, DB Regio; loco-hauled Dosto, air-conditioned stock, stronger loco since 2023"
+IC | Dortmund Hbf – Dresden Hbf,IC1 (BR 101 + IC-Wagen),loco-hauled,1996,1997,dominant,low,https://de.wikipedia.org/wiki/DB-Baureihe_101,"IC line 51 via Kassel–Erfurt; classic IC1 coaches; IC1 being phased out 2026, ICE T conversion discussed"
+S 5 | Pforzheim Hbf – Wörth (Rhein),Stadtbahnwagen GT8-100D/2S-M (AVG),EMU,1991,1997,dominant,medium,https://de.wikipedia.org/wiki/Stadtbahn_Karlsruhe,"Stadtbahn Karlsruhe (AVG) tram-train; GT8-100D/2S-M dominant, ET 2010 (Flexity Swift, 2014-) also"
+RE 14 | Nürnberg Hbf – Saalfeld (Saale),Bombardier Talent 2 (BR 442),EMU,2010,2017,dominant,medium,https://de.wikipedia.org/wiki/Bombardier_Talent_2,Franken-Thüringen-Express DB Regio Talent 2
+S 9 | Hanau Hbf – Wiesbaden Hbf,ET 423,EMU,1998,2000,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_423,S-Bahn Rhein-Main: ET 423 (~100 units) and ET 430 (~91 units) mixed on all lines; no line-fixed allocation
+S 6 | Düsseldorf Hbf – Köln-Worringen,ET 422,EMU,2008,2009,dominant,high,https://de.wikipedia.org/wiki/DB-Baureihe_422,DB 2025: refurbished ET 422/423 on S6
+RB 89 | Münster (Westf) Hbf – Paderborn Hbf,Stadler FLIRT,EMU,2004,2009,dominant,low,https://de.wikipedia.org/wiki/Stadler_FLIRT,"Hellweg-Netz, eurobahn FLIRT (2009-); operator after Dec 2025 not verified"
+RE 1 | Brandenburg Hbf – Frankfurt (Oder),Siemens Desiro HC,EMU,2017,2022,dominant,high,https://de.wikipedia.org/wiki/Netz_Elbe-Spree,ODEG RE1 Desiro HC (6/8-car)
+RE 1 | Koblenz Hbf – Mannheim Hbf,Bombardier Talent 2 (BR 442),EMU,2010,2014,dominant,medium,https://de.wikipedia.org/wiki/Bombardier_Talent_2,DB Regio Elektronetz Südwest (Rheinland-Pfalz/Saar) Talent 2
+ICE | Essen Hbf – München Hbf,ICE 3 (BR 403),HST,1999,2000,dominant,medium,https://de.wikipedia.org/wiki/ICE_3,"lines 41/42 via NBS Köln–Rhein/Main: ICE 3 (403/406/407), ICE 3neo (408) increasing"
+S 2 | Berlin-Buch – Berlin-Lichtenrade,S-Bahn Berlin BR 481,EMU,1996,2000,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_481,"S-Bahn Berlin: no fixed allocation; BR 481 dominant on Stadtbahn/Nord-Süd lines, BR 480 remnants"
+HLB RB45 | Fulda – Limburg (Lahn),Alstom Coradia LINT 41 (BR 648),DMU,2000,2014,dominant,low,https://de.wikipedia.org/wiki/Alstom_Coradia_LINT,HLB diesel networks; LINT 41 assumed
+RB 20 | Eisenach Hbf – Leipzig Hbf,Bombardier Talent 2 (BR 442),EMU,2010,2015,dominant,medium,https://de.wikipedia.org/wiki/Bombardier_Talent_2,Abellio Mitteldeutschland (Saale-Thüringen-Südharz) Talent 2
+S 1 | Dortmund Hbf – Solingen Hbf,ET 422,EMU,2008,2009,dominant,high,https://de.wikipedia.org/wiki/DB-Baureihe_422,S1/S4 Rhein-Ruhr: ET 422 (48 units)
+RB 81 | Koblenz Hbf – Trier Hbf,Bombardier Talent 2 (BR 442),EMU,2010,2014,dominant,medium,https://de.wikipedia.org/wiki/Bombardier_Talent_2,DB Regio Elektronetz Südwest (Rheinland-Pfalz/Saar) Talent 2
+VIA RB10 | Frankfurt (Main) Hbf – Neuwied,Stadler FLIRT,EMU,2004,2010,dominant,medium,https://de.wikipedia.org/wiki/Stadler_FLIRT,"RheingauLinie, VIAS FLIRT"
+S 8 | Hagen Hbf – Mönchengladbach Hbf,Alstom Coradia Continental (ET 1440),EMU,2008,2014,dominant,medium,https://en.wikipedia.org/wiki/Rhine-Ruhr_S-Bahn,S5/S8: ET 1440 Coradia Continental (2014); Stadler FLIRT XL (VIAS) from Dec 2029
+ME RB41 | Bremen Hbf – Hamburg Hbf,BR 146 + Doppelstockwagen (metronom),loco-hauled,2001,2007,dominant,medium,https://de.wikipedia.org/wiki/Metronom_Eisenbahngesellschaft,metronom: BR 146 push-pull with metronom Dosto
+OPB RB23 | Marktredwitz – Regensburg Hbf,Stadler Regio-Shuttle RS1 (BR 650),DMU,1996,2005,dominant,medium,https://de.wikipedia.org/wiki/Stadler_Regio-Shuttle_RS1,Länderbahn / agilis Regio-Shuttle
+RB 25 | Halle (Saale) Hbf – Saalfeld (Saale),Bombardier Talent 2 (BR 442),EMU,2010,2015,dominant,medium,https://de.wikipedia.org/wiki/Bombardier_Talent_2,Abellio Mitteldeutschland (Saale-Thüringen-Südharz) Talent 2
+HLB RB90 | Limburg (Lahn) – Siegen Hbf,Alstom Coradia LINT 41 (BR 648),DMU,2000,2014,dominant,low,https://de.wikipedia.org/wiki/Alstom_Coradia_LINT,HLB diesel networks; LINT 41 assumed
+S 3 | Halle-Nietleben – Wurzen,Bombardier Talent 2 (BR 1442),EMU,2010,2013,dominant,high,https://de.wikipedia.org/wiki/S-Bahn_Mitteldeutschland,S-Bahn Mitteldeutschland: Talent 2 BR 1442 (2013-); Mireo ordered as replacement later
+RE 5 | Cuxhaven – Hamburg Hbf,Alstom Coradia LINT 41 (BR 648),DMU,2000,2018,dominant,medium,https://de.wikipedia.org/wiki/Alstom_Coradia_LINT,start Unterelbe (DB) LINT 41
+RE 7 | Flensburg – Hamburg Hbf,Doppelstock-Wendezüge (Twindexx) + BR 112/BR 145,loco-hauled,2008,2009,dominant,medium,https://regional.bahn.de/regionen/schleswig-holstein/ueb/netz-mitte/fahrzeuge-revision,DB Regio SH Netz Mitte double-deck push-pull sets; Alstom Coradia Max from Dec 2027
+S 1 | Bamberg – Neumarkt (Oberpf),Alstom Coradia Continental (BR 1440),EMU,2008,2020,dominant,medium,https://en.wikipedia.org/wiki/Nuremberg_S-Bahn,"S-Bahn Nürnberg S1: Coradia Continental 1440 (2017-20) dominant, Talent 2 also"
+RB 38 | Buchholz (Nordheide) – Hannover Hbf,Alstom Coradia LINT 41 (BR 648),DMU,2000,2011,dominant,low,https://de.wikipedia.org/wiki/Alstom_Coradia_LINT,erixx diesel network (Heidekreuz/Harz); LINT 41 assumed
+RE 2 | Düsseldorf Hbf – Osnabrück Hbf,BR 146 + Doppelstockwagen,loco-hauled,2001,2008,dominant,low,https://de.wikipedia.org/wiki/DB-Baureihe_146,"Rhein-Haard-Express, DB Regio; stock not verified"
+RE 3 | Dresden Hbf – Hof Hbf,Alstom Coradia Continental,EMU,2008,2016,dominant,low,https://de.wikipedia.org/wiki/Alstom_Coradia_Continental,Mitteldeutsche Regiobahn (Transdev) Elektronetz Mittelsachsen; Coradia Continental
+S 8 | Offenbach (Main) Ost – Wiesbaden Hbf,ET 423,EMU,1998,2000,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_423,S-Bahn Rhein-Main: ET 423 (~100 units) and ET 430 (~91 units) mixed on all lines; no line-fixed allocation
+S 5 | Bietigheim-Bissingen – Stuttgart Schwabstraße,ET 430,EMU,2012,2013,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_430,"S-Bahn Stuttgart: ET 430 (97 units, 2012-) dominant, ET 423 (60 units, 1998-) mixed on all lines"
+RE 42 | Mönchengladbach Hbf – Münster (Westf) Hbf,,,,,,none,,not determined
+RB 25 | Köln Hansaring – Lüdenscheid,Alstom Coradia LINT 41 (BR 648),DMU,2000,2005,dominant,low,https://de.wikipedia.org/wiki/Alstom_Coradia_LINT,"Oberbergische Bahn, DB Regio diesel"
+S 8 | Mönchengladbach Hbf – Wuppertal-Oberbarmen,Alstom Coradia Continental (ET 1440),EMU,2008,2014,dominant,medium,https://en.wikipedia.org/wiki/Rhine-Ruhr_S-Bahn,S5/S8: ET 1440 Coradia Continental (2014); Stadler FLIRT XL (VIAS) from Dec 2029
+IC | Karlsruhe Hbf – Leipzig Hbf,IC1 (BR 101 + IC-Wagen),loco-hauled,1996,1997,dominant,low,https://de.wikipedia.org/wiki/DB-Baureihe_101,IC line 61 via Stuttgart–Nürnberg–Jena; loco-hauled IC1 assumed
+RB 65 | Cottbus Hbf – Zittau,Siemens Desiro Classic (BR 642),DMU,1999,2001,dominant,low,https://de.wikipedia.org/wiki/Siemens_Desiro_Classic,ODEG Ostsachsen; Desiro Classic assumed
+RE 7 | Dessau Hbf – Lübben (Spreewald),BR 182/112 + Doppelstockwagen (modernisiert),loco-hauled,1992,2001,dominant,low,https://de.wikipedia.org/wiki/Netz_Elbe-Spree,Netz Elbe-Spree DB Regio lots 2/3: Dosto + loco and Talent 2; line allocation not verified
+S 8 | Flughafen München – Herrsching,ET 423,EMU,1998,2001,dominant,high,https://de.wikipedia.org/wiki/DB-Baureihe_423,S-Bahn München: ET 423 dominant; a few ET 420 Plus also in service
+S 2 | Erding – Petershausen (Oberbay),ET 423,EMU,1998,2001,dominant,high,https://de.wikipedia.org/wiki/DB-Baureihe_423,S-Bahn München: ET 423 dominant; a few ET 420 Plus also in service
+RE 50 | Frankfurt (Main) Hbf – Fulda,Alstom Coradia Stream HC,EMU,2025,2025,dominant,medium,https://www.alstom.com/de/press-releases-news/2022/4/alstom-liefert-neue-doppelstock-zuege-fuer-die-kinzigtalbahn-db-regio,DB Regio Kinzigtal (RE50/RB51): 29 Coradia Stream HC from Dec 2025; older Dosto sets during ramp-up
+S 3 | Holzkirchen – Mammendorf,ET 423,EMU,1998,2001,dominant,high,https://de.wikipedia.org/wiki/DB-Baureihe_423,S-Bahn München: ET 423 dominant; a few ET 420 Plus also in service
+S 2 | Kaiserslautern Hbf – Mosbach (Baden),ET 425 (425.2),EMU,1999,2003,dominant,high,https://de.wikipedia.org/wiki/S-Bahn_RheinNeckar,"S-Bahn RheinNeckar Los 1 (S1-S4, S33, S44): 91 ET 425 (refresh 2025-27)"
+RB 22 | Frankfurt (Main) Hbf – Limburg (Lahn),Alstom Coradia LINT 41 (BR 648),DMU,2000,2005,dominant,low,https://de.wikipedia.org/wiki/Alstom_Coradia_LINT,Main-Lahn-Bahn diesel; LINT 41 assumed
+RB 36 | Frankfurt (Oder) – Königs Wusterhausen,Siemens Mireo Plus B (battery),EMU,2023,2024,dominant,medium,https://www.urban-transport-magazine.com/en/niederbarnimer-eisenbahn-neb-serves-netz-ostbrandenburg-with-siemens-mireo-bemus/,NEB Netz Ostbrandenburg battery Mireo Plus B since Dec 2024
+RB 5 | Fulda – Kassel Hbf,Stadler FLIRT,EMU,2004,2006,dominant,medium,https://de.wikipedia.org/wiki/Stadler_FLIRT,cantus FLIRT
+RB 26 | Köln Messe/Deutz – Mainz Hbf,Siemens Desiro ML (BR 460),EMU,2010,2010,dominant,medium,https://de.wikipedia.org/wiki/MittelrheinBahn,MittelrheinBahn (trans regio) Desiro ML
+MEX 16 | Stuttgart Hbf – Ulm Hbf,Stadler FLIRT 3,EMU,2012,2019,dominant,medium,https://de.wikipedia.org/wiki/Stadler_FLIRT,Arverio (ex-Go-Ahead) Baden-Württemberg FLIRT 3
+RE 87 | Singen (Hohentwiel) – Stuttgart Hbf,,,,,,none,,not determined
+S 1 | Herrenberg – Plochingen,ET 430,EMU,2012,2013,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_430,"S-Bahn Stuttgart: ET 430 (97 units, 2012-) dominant, ET 423 (60 units, 1998-) mixed on all lines"
+ICE | Dresden Hbf – Wiesbaden Hbf,ICE T (BR 411),HST,1999,2000,dominant,low,https://de.wikipedia.org/wiki/ICE_T,line 50 Dresden–Leipzig–Erfurt–Frankfurt: historically ICE T; ICE 4/ICE 3 also used
+S 1 | Dortmund Hbf – Düsseldorf Hbf,ET 422,EMU,2008,2009,dominant,high,https://de.wikipedia.org/wiki/DB-Baureihe_422,S1/S4 Rhein-Ruhr: ET 422 (48 units)
+S 1 | Osterburg – Schönebeck-Bad Salzelmen,Bombardier Talent 2 (BR 442),EMU,2010,2012,dominant,low,https://de.wikipedia.org/wiki/Bombardier_Talent_2,S-Bahn Mittelelbe (Magdeburg); Talent 2 assumed
+RE 50 | Dresden Hbf – Leipzig Hbf,,,,,,none,,not determined
+S 6 | Friedberg (Hess) – Langen (Hess),ET 423,EMU,1998,2000,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_423,S-Bahn Rhein-Main: ET 423 (~100 units) and ET 430 (~91 units) mixed on all lines; no line-fixed allocation
+RB 12 | Berlin Ostkreuz – Templin Stadt,Siemens Mireo Plus B (battery),EMU,2023,2024,dominant,medium,https://www.urban-transport-magazine.com/en/niederbarnimer-eisenbahn-neb-serves-netz-ostbrandenburg-with-siemens-mireo-bemus/,NEB Netz Ostbrandenburg battery Mireo Plus B since Dec 2024
+FEX | Berlin Hauptbahnhof – Flughafen BER,BR 182/112 + Doppelstockwagen (modernisiert),loco-hauled,1992,2001,dominant,medium,https://de.wikipedia.org/wiki/Netz_Elbe-Spree,FEX with modernised Dosto (VBB photos)
+S 45 | Berlin Südkreuz – Flughafen BER,S-Bahn Berlin BR 483/484,EMU,2016,2022,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_483,"Ring sub-network (Teilnetz Ring/Süd-Ost): new BR 483/484 dominant since 2021-23, BR 481 also"
+IC | Singen (Hohentwiel) – Stuttgart Hbf,IC2 Twindexx (BR 146.5 + Dosto),loco-hauled,2015,2016,dominant,medium,https://de.wikipedia.org/wiki/Intercity_2_(Deutsche_Bahn),Gäubahn IC (line 87) with IC2 Twindexx push-pull sets
+VIA RE19 | Düsseldorf Hbf – Emmerich,Stadler FLIRT 3,EMU,2012,2016,dominant,medium,https://de.wikipedia.org/wiki/Stadler_FLIRT,"Rhein-IJssel-Express, VIAS (ex-Abellio) FLIRT 3"
+erx RB84 | Kiel Hbf – Lübeck Hbf,Stadler FLIRT Akku,EMU,2023,2023,dominant,high,https://www.erixx.de/media/erixx/downloads/akkuzug/2023-10-23-PI-Akkuzugnetz-Inbetriebnahme-02.pdf,erixx Holstein Akku-Netz Ost since Oct 2023 (LINT 41 transfer fleet before)
+NBE RE74 | Husum – Kiel Hbf,Stadler FLIRT Akku,EMU,2023,2024,dominant,medium,https://www.erixx.de/media/erixx/downloads/akkuzug/2023-10-23-PI-Akkuzugnetz-Inbetriebnahme-02.pdf,nordbahn Akku-Netz Nord (FLIRT Akku since 2024)
+RE 10 | Frankfurt (Oder) – Leipzig Hbf,,,,,,none,,not determined
+RE 13 | Leipzig Hbf – Magdeburg Hbf,Bombardier Talent 2 (BR 442),EMU,2010,2014,dominant,low,https://de.wikipedia.org/wiki/Bombardier_Talent_2,electric regional service Sachsen-Anhalt/Thüringen; Talent 2 assumed
+S 3 | Backnang – Stuttgart-Vaihingen,ET 430,EMU,2012,2013,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_430,"S-Bahn Stuttgart: ET 430 (97 units, 2012-) dominant, ET 423 (60 units, 1998-) mixed on all lines"
+RE 5 | Berlin Hauptbahnhof – Stralsund Hbf,BR 182/112 + Doppelstockwagen (modernisiert),loco-hauled,1992,2001,dominant,medium,https://de.wikipedia.org/wiki/Netz_Elbe-Spree,DB Regio Nord-Süd: loco-hauled Dosto; Stadler KISS for Nord-Süd 2 presented 2026
+CB C11 | Chemnitz Hbf – Stollberg (Sachs),Vossloh/Stadler Citylink (Chemnitz),EMU,2016,2016,dominant,medium,https://de.wikipedia.org/wiki/Chemnitzer_Modell,City-Bahn Chemnitz Stollberg line (Chemnitzer Modell); ex-RegioSprinter replaced
+VIA RB91 | Hagen Hbf – Siegen Hbf,Stadler FLIRT 3,EMU,2012,2014,dominant,low,https://de.wikipedia.org/wiki/Stadler_FLIRT,"Ruhr-Sieg-Bahn, VIAS (ex-Abellio); FLIRT 3 assumed"
+RB 61 | Bad Bentheim – Bielefeld Hbf,Stadler FLIRT,EMU,2004,2007,dominant,low,https://de.wikipedia.org/wiki/Stadler_FLIRT,eurobahn Teutoburger-Wald-/Weser-Netz FLIRT assumed
+S 7 | München Hbf – Wolfratshausen,ET 423,EMU,1998,2001,dominant,high,https://de.wikipedia.org/wiki/DB-Baureihe_423,S-Bahn München: ET 423 dominant; a few ET 420 Plus also in service
+RE 7 | Hamburg Hbf – Kiel Hbf,Doppelstock-Wendezüge (Twindexx) + BR 112/BR 145,loco-hauled,2008,2009,dominant,medium,https://regional.bahn.de/regionen/schleswig-holstein/ueb/netz-mitte/fahrzeuge-revision,DB Regio SH Netz Mitte double-deck push-pull sets; Alstom Coradia Max from Dec 2027
+S 1 | Leipzig Miltitzer Allee – Leipzig-Stötteritz,Bombardier Talent 2 (BR 1442),EMU,2010,2013,dominant,high,https://de.wikipedia.org/wiki/S-Bahn_Mitteldeutschland,S-Bahn Mitteldeutschland: Talent 2 BR 1442 (2013-); Mireo ordered as replacement later
+RB 51 | Dortmund Hbf – Gronau (Westf),Alstom Coradia LINT 41 (BR 648),DMU,2000,2005,dominant,low,https://de.wikipedia.org/wiki/Alstom_Coradia_LINT,DB Regio NRW diesel network; LINT 41 assumed
+RB 77 | Herford – Hildesheim Hbf,Stadler FLIRT,EMU,2004,2007,dominant,low,https://de.wikipedia.org/wiki/Stadler_FLIRT,eurobahn Teutoburger-Wald-/Weser-Netz FLIRT assumed
+S 6 | Mainz Hbf – Mannheim Hbf,Siemens Mireo (BR 463),EMU,2019,2020,dominant,high,https://de.wikipedia.org/wiki/S-Bahn_RheinNeckar,S-Bahn RheinNeckar Los 2: 57/64 Mireo BR 463 (2020-)
+BRB RB56 | Lenggries – München Hbf,Alstom Coradia LINT 54,DMU,2012,2020,dominant,medium,https://de.wikipedia.org/wiki/Alstom_Coradia_LINT,BRB Oberland LINT 54 (replaced Integral 2020)
+RE 10 | Nürnberg Hbf – Würzburg Hbf,Bombardier Talent 2 (BR 442),EMU,2010,2011,dominant,low,https://de.wikipedia.org/wiki/Bombardier_Talent_2,DB Regio Bayern electric; Talent 2 assumed
+S 2 | Hartmannshof – Roth,Bombardier Talent 2 (BR 442),EMU,2010,2011,dominant,medium,https://en.wikipedia.org/wiki/Nuremberg_S-Bahn,S-Bahn Nürnberg: Talent 2 (2010-12) dominant on S2-S4; Coradia Continental 1440 on S1
+RE 2 | Hennigsdorf (b Berlin) – Lübben (Spreewald),BR 182/112 + Doppelstockwagen (modernisiert),loco-hauled,1992,2001,dominant,low,https://de.wikipedia.org/wiki/Netz_Elbe-Spree,Netz Elbe-Spree DB Regio lots 2/3: Dosto + loco and Talent 2; line allocation not verified
+RE 3 | Düsseldorf Hbf – Hamm (Westf) Hbf,Stadler FLIRT 3,EMU,2012,2016,dominant,low,https://de.wikipedia.org/wiki/Stadler_FLIRT,"Rhein-Emscher-Express, eurobahn FLIRT 3 until Dec 2025; DB Regio afterwards (stock not verified)"
+NWB RB85 | Göttingen – Paderborn Hbf,Alstom Coradia LINT 41 (BR 648),DMU,2000,2007,dominant,medium,https://de.wikipedia.org/wiki/Alstom_Coradia_LINT,NordWestBahn LINT 41
+RE 45 | Heilbronn Hbf – Karlsruhe Hbf,,,,,,none,,not determined
+S 7 | Frankfurt (Main) Hbf – Riedstadt-Goddelau,ET 423,EMU,1998,2000,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_423,S-Bahn Rhein-Main: ET 423 (~100 units) and ET 430 (~91 units) mixed on all lines; no line-fixed allocation
+S 8 | Birkenwerder (b Berlin) – Wildau,S-Bahn Berlin BR 483/484,EMU,2016,2022,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_483,"Ring sub-network (Teilnetz Ring/Süd-Ost): new BR 483/484 dominant since 2021-23, BR 481 also"
+RB 67 | Bielefeld Hbf – Münster (Westf) Hbf,,,,,,none,,not determined
+NWB RS2 | Bremerhaven-Lehe – Twistringen,Alstom Coradia Continental,EMU,2008,2010,dominant,high,https://de.wikipedia.org/wiki/Alstom_Coradia_Continental,"Regio-S-Bahn Bremen/Niedersachsen: 35 Coradia Continental (2010, refurbished 2022); FLIRT 3 XL supplements"
+MEX 12 | Heilbronn Hbf – Tübingen Hbf,Bombardier Talent 2 (BW-Landesfahrzeuge),EMU,2010,2019,dominant,medium,https://de.wikipedia.org/wiki/SWEG_Bahn_Stuttgart,SWEG Bahn Stuttgart (ex-Abellio) Talent 2
+S 1 | Freising – München Leuchtenbergring,ET 423,EMU,1998,2001,dominant,high,https://de.wikipedia.org/wiki/DB-Baureihe_423,S-Bahn München: ET 423 dominant; a few ET 420 Plus also in service
+WFB RE60 | Braunschweig Hbf – Rheine,Stadler FLIRT 3,EMU,2012,2017,dominant,medium,https://de.wikipedia.org/wiki/Stadler_FLIRT,WestfalenBahn Mittelland-Netz FLIRT 3
+SMD RE11 | Magdeburg Hbf – Thale Hbf,Alstom Coradia LINT 41 (BR 648),DMU,2000,2005,dominant,low,https://de.wikipedia.org/wiki/Alstom_Coradia_LINT,Magdeburg–Thale (ex-HEX) diesel; LINT 41 assumed
+S 4 | Dortmund-Lütgendortmund – Unna,ET 422,EMU,2008,2009,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_422,S1/S4 Rhein-Ruhr: ET 422
+RB 27 | Koblenz Hbf – Mönchengladbach Hbf,Bombardier Talent 2 (BR 442),EMU,2010,2012,dominant,low,https://de.wikipedia.org/wiki/Bombardier_Talent_2,"Rhein-Erft-Bahn, DB Regio; Talent 2 assumed"
+RB 30 | Dresden Hbf – Zwickau (Sachs) Hbf,Alstom Coradia Continental,EMU,2008,2016,dominant,low,https://de.wikipedia.org/wiki/Alstom_Coradia_Continental,Mitteldeutsche Regiobahn (Transdev) Elektronetz Mittelsachsen; Coradia Continental
+RE 9 | München Hbf – Ulm Hbf,Siemens Mireo (BR 2463),EMU,2019,2022,dominant,medium,https://www.railvolution.net/news/mireo-and-desiro-hc-emus-for-gaby-on-test,"Arverio (ex-Go-Ahead) Bayern Augsburger Netze: Mireo, coupled with Desiro HC (BR 2462) on RE9"
+RE 70 | Lindau-Insel – München Hbf,,,,,,none,,not determined
+RB 59 | Dortmund Hbf – Soest,Stadler FLIRT,EMU,2004,2009,dominant,low,https://de.wikipedia.org/wiki/Stadler_FLIRT,"Hellweg-Netz, eurobahn FLIRT (2009-); operator after Dec 2025 not verified"
+RE 5 | Berlin Hauptbahnhof – Rostock Hbf,BR 182/112 + Doppelstockwagen (modernisiert),loco-hauled,1992,2001,dominant,medium,https://de.wikipedia.org/wiki/Netz_Elbe-Spree,DB Regio Nord-Süd: loco-hauled Dosto; Stadler KISS for Nord-Süd 2 presented 2026
+RE 70 | Frankfurt (Main) Hbf – Mannheim Hbf,,,,,,none,,not determined
+RB 11 | Tessin – Wismar,Bombardier Talent 2 (BR 442),EMU,2010,2012,dominant,low,https://de.wikipedia.org/wiki/Bombardier_Talent_2,DB Regio MV; Talent 2 assumed
+NWB RB74 | Bielefeld Hbf – Paderborn Hbf,Alstom Coradia LINT 41 (BR 648),DMU,2000,2007,dominant,medium,https://de.wikipedia.org/wiki/Alstom_Coradia_LINT,NordWestBahn LINT 41
+S 6 | Bensheim – Mainz Hbf,Siemens Mireo (BR 463),EMU,2019,2020,dominant,high,https://de.wikipedia.org/wiki/S-Bahn_RheinNeckar,S-Bahn RheinNeckar Los 2: 57/64 Mireo BR 463 (2020-)
+RE 11 | Igel – Koblenz Hbf,Stadler KISS (CFL Z 2300),EMU,2014,2014,dominant,low,https://de.wikipedia.org/wiki/CFL-Baureihe_2300,Koblenz–Trier–Luxembourg service with CFL KISS (DB Talent 2 also)
+RE 5 | Friedrichshafen Stadt – Stuttgart Hbf,Stadler FLIRT 3,EMU,2012,2019,dominant,low,https://de.wikipedia.org/wiki/Stadler_FLIRT,Arverio BW FLIRT 3 assumed
+S 2 | Hamburg-Altona – Hamburg-Bergedorf,S-Bahn Hamburg BR 490,EMU,2016,2019,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_490,"S-Bahn Hamburg: BR 490 (2018-) and BR 474 (1996-2001) mixed, no fixed allocation; Stade branch needs dual-system 474.3/490.1"
+ICE | Hamburg Dammtor – München Hbf,ICE 4 (BR 412),HST,2014,2019,dominant,medium,https://de.wikipedia.org/wiki/ICE_4,lines 18/25/28 Hamburg–München mostly ICE 4; some ICE 1 on line 25
+NWB RB75 | Bielefeld Hbf – Osnabrück Hbf,Alstom Coradia LINT 41 (BR 648),DMU,2000,2007,dominant,medium,https://de.wikipedia.org/wiki/Alstom_Coradia_LINT,NordWestBahn LINT 41
+RE 9 | Bremen Hbf – Osnabrück Hbf,BR 146 + Doppelstockwagen,loco-hauled,2001,2005,dominant,low,https://de.wikipedia.org/wiki/DB-Baureihe_146,Expresskreuz interim: DB Dosto sets plus subcontractor WFL loco-hauled stock
+S 19 | Au (Sieg) – Düren,ET 423,EMU,1998,2004,dominant,low,https://de.wikipedia.org/wiki/S-Bahn_Köln,S-Bahn Köln: ET 423/422 assumed
+S 5 | Hamburg-Neugraben – Stade,S-Bahn Hamburg BR 490,EMU,2016,2019,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_490,"S-Bahn Hamburg: BR 490 (2018-) and BR 474 (1996-2001) mixed, no fixed allocation; Stade branch needs dual-system 474.3/490.1"
+ME RE2 | Göttingen – Uelzen,BR 146 + Doppelstockwagen (metronom),loco-hauled,2001,2007,dominant,medium,https://de.wikipedia.org/wiki/Metronom_Eisenbahngesellschaft,metronom: BR 146 push-pull with metronom Dosto
+RE 1 | München Hbf – Nürnberg Hbf,Škoda 102 + Škoda-Doppelstockwagen,loco-hauled,2020,2020,dominant,medium,https://de.wikipedia.org/wiki/München-Nürnberg-Express,München-Nürnberg-Express: Škoda 102 + Škoda Dosto
+S 85 | Berlin-Frohnau – Berlin-Grünau,S-Bahn Berlin BR 483/484,EMU,2016,2022,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_483,"Ring sub-network (Teilnetz Ring/Süd-Ost): new BR 483/484 dominant since 2021-23, BR 481 also"
+erx RE83 | Kiel Hbf – Lübeck Hbf,Stadler FLIRT Akku,EMU,2023,2023,dominant,high,https://www.erixx.de/media/erixx/downloads/akkuzug/2023-10-23-PI-Akkuzugnetz-Inbetriebnahme-02.pdf,erixx Holstein Akku-Netz Ost since Oct 2023 (LINT 41 transfer fleet before)
+ICE | Kiel Hbf – München Hbf,ICE 4 (BR 412),HST,2014,2019,dominant,medium,https://de.wikipedia.org/wiki/ICE_4,"through ICE Kiel–Hamburg–München, typically ICE 4"
+S 60 | Böblingen – Stuttgart Schwabstraße,ET 430,EMU,2012,2013,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_430,"S-Bahn Stuttgart: ET 430 (97 units, 2012-) dominant, ET 423 (60 units, 1998-) mixed on all lines"
+S 6 | Ebersberg (Oberbay) – Tutzing,ET 423,EMU,1998,2001,dominant,high,https://de.wikipedia.org/wiki/DB-Baureihe_423,S-Bahn München: ET 423 dominant; a few ET 420 Plus also in service
+S 4 | Ansbach – Nürnberg Hbf,Bombardier Talent 2 (BR 442),EMU,2010,2011,dominant,medium,https://en.wikipedia.org/wiki/Nuremberg_S-Bahn,S-Bahn Nürnberg: Talent 2 (2010-12) dominant on S2-S4; Coradia Continental 1440 on S1
+RB 83 | Göttingen – Kassel Hbf,Stadler FLIRT,EMU,2004,2006,dominant,medium,https://de.wikipedia.org/wiki/Stadler_FLIRT,cantus FLIRT
+RE 30 | Halle (Saale) Hbf – Magdeburg Hbf,Bombardier Talent 2 (BR 442),EMU,2010,2014,dominant,low,https://de.wikipedia.org/wiki/Bombardier_Talent_2,electric regional service Sachsen-Anhalt/Thüringen; Talent 2 assumed
+S 9 | Karlsruhe Hbf – Mannheim Hbf,Siemens Mireo (BR 463),EMU,2019,2020,dominant,high,https://de.wikipedia.org/wiki/S-Bahn_RheinNeckar,S-Bahn RheinNeckar Los 2: 57/64 Mireo BR 463 (2020-)
+RB 33 | Aachen Hbf – Essen-Steele,,,,,,none,,not determined
+MEX 13 | Aalen Hbf – Stuttgart Hbf,Stadler FLIRT 3,EMU,2012,2019,dominant,medium,https://de.wikipedia.org/wiki/Stadler_FLIRT,Arverio (ex-Go-Ahead) Baden-Württemberg FLIRT 3
+S 1 | Flughafen München – München Leuchtenbergring,ET 423,EMU,1998,2001,dominant,high,https://de.wikipedia.org/wiki/DB-Baureihe_423,S-Bahn München: ET 423 dominant; a few ET 420 Plus also in service
+S 19 | Düren – Hennef (Sieg),ET 423,EMU,1998,2004,dominant,low,https://de.wikipedia.org/wiki/S-Bahn_Köln,S-Bahn Köln: ET 423/422 assumed
+ICE | Hamburg Hbf – München Hbf,ICE 4 (BR 412),HST,2014,2019,dominant,medium,https://de.wikipedia.org/wiki/ICE_4,lines 18/25/28 Hamburg–München mostly ICE 4; some ICE 1 on line 25
+RE 1 | Glauchau (Sachs) – Göttingen,RegioSwinger (BR 612),DMU,1998,2000,dominant,low,https://de.wikipedia.org/wiki/DB-Baureihe_612,Mitte-Deutschland-Verbindung RE1 diesel; RegioSwinger assumed
+RB 46 | Braunschweig Hbf – Herzberg (Harz),Alstom Coradia LINT 41 (BR 648),DMU,2000,2011,dominant,low,https://de.wikipedia.org/wiki/Alstom_Coradia_LINT,erixx diesel network (Heidekreuz/Harz); LINT 41 assumed
+RB 26 | Berlin-Lichtenberg – Küstrin-Kietz,PESA Link (BR 632),DMU,2013,2014,dominant,low,https://de.wikipedia.org/wiki/Niederbarnimer_Eisenbahn,"NEB Ostbahn, not in battery-line list; PESA Link assumed"
+HLB RB40 | Dillenburg – Frankfurt (Main) Hbf,Stadler FLIRT 3,EMU,2012,2015,dominant,low,https://de.wikipedia.org/wiki/Stadler_FLIRT,HLB Mittelhessen/Main-Weser electric; FLIRT 3 assumed
+S 8 | Hanau Hbf – Wiesbaden Hbf,ET 423,EMU,1998,2000,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_423,S-Bahn Rhein-Main: ET 423 (~100 units) and ET 430 (~91 units) mixed on all lines; no line-fixed allocation
+SBB S6 | Engen – Konstanz,"Stadler FLIRT (SBB GmbH, RABe 526)",EMU,2006,2006,dominant,medium,https://de.wikipedia.org/wiki/Seehas,"Seehas, SBB GmbH"
+MEX 17c | Bruchsal – Stuttgart Hbf,Bombardier Talent 2 (BW-Landesfahrzeuge),EMU,2010,2019,dominant,medium,https://de.wikipedia.org/wiki/SWEG_Bahn_Stuttgart,SWEG Bahn Stuttgart (ex-Abellio) Talent 2
+RE 1 | Hannover Hbf – Norddeich Mole,BR 146 + Doppelstockwagen,loco-hauled,2001,2005,dominant,low,https://de.wikipedia.org/wiki/DB-Baureihe_146,Expresskreuz Bremen/Niedersachsen interim concept (DB Regio): Dosto sets and Talent 2; Alstom Coradia Max delayed to 2027/28
+RB 74 | Horb – Pforzheim Hbf,,,,,,none,,not determined
+erx RE10 | Bad Harzburg – Hannover Hbf,Alstom Coradia LINT 41 (BR 648),DMU,2000,2014,dominant,low,https://de.wikipedia.org/wiki/Alstom_Coradia_LINT,erixx; LINT 41/54 assumed
+S 2 | Aumühle – Hamburg-Altona,S-Bahn Hamburg BR 490,EMU,2016,2019,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_490,"S-Bahn Hamburg: BR 490 (2018-) and BR 474 (1996-2001) mixed, no fixed allocation; Stade branch needs dual-system 474.3/490.1"
+ME RE3 | Hamburg Hbf – Uelzen,BR 146 + Doppelstockwagen (metronom),loco-hauled,2001,2007,dominant,medium,https://de.wikipedia.org/wiki/Metronom_Eisenbahngesellschaft,metronom: BR 146 push-pull with metronom Dosto
+S 4 | Backnang – Stuttgart Schwabstraße,ET 430,EMU,2012,2013,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_430,"S-Bahn Stuttgart: ET 430 (97 units, 2012-) dominant, ET 423 (60 units, 1998-) mixed on all lines"
+RE 7 | Krefeld Hbf – Rheine,Bombardier Talent 2,EMU,2010,2015,dominant,medium,https://de.wikipedia.org/wiki/National_Express_Rail,"Rhein-Münsterland-Express, National Express Talent 2"
+ag RB97 | Bad Steben – Bayreuth Hbf,Stadler Regio-Shuttle RS1 (BR 650),DMU,1996,2005,dominant,medium,https://de.wikipedia.org/wiki/Stadler_Regio-Shuttle_RS1,Länderbahn / agilis Regio-Shuttle
+IC | Dresden Hbf – Rostock Hbf,IC2 KISS (BR 4110),EMU,2019,2020,dominant,medium,https://de.wikipedia.org/wiki/Stadler_KISS,IC line 17 Dresden–Berlin–Rostock(–Warnemünde) with IC2 KISS
+S 2 | Haste (Han) – Nienburg (Weser),Stadler FLIRT 3 XL,EMU,2021,2022,dominant,medium,https://de.wikipedia.org/wiki/S-Bahn_Hannover,S-Bahn Hannover (Transdev since Dec 2021): FLIRT 3 XL; ET 424/1440 as supplements
+S 1 | Blankenese – Hamburg Airport (Flughafen),S-Bahn Hamburg BR 490,EMU,2016,2019,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_490,"S-Bahn Hamburg: BR 490 (2018-) and BR 474 (1996-2001) mixed, no fixed allocation; Stade branch needs dual-system 474.3/490.1"
+SWE RS1 | Freudenstadt Hbf – Offenburg,Stadler Regio-Shuttle RS1 (BR 650),DMU,1996,1998,dominant,medium,https://de.wikipedia.org/wiki/Stadler_Regio-Shuttle_RS1,Ortenau-S-Bahn (SWEG) Regio-Shuttle
+RE 70 | Hamburg Hbf – Kiel Hbf,Doppelstock-Wendezüge (Twindexx) + BR 112/BR 145,loco-hauled,2008,2009,dominant,medium,https://regional.bahn.de/regionen/schleswig-holstein/ueb/netz-mitte/fahrzeuge-revision,DB Regio SH Netz Mitte double-deck push-pull sets; Alstom Coradia Max from Dec 2027
+S 75 | Berlin Warschauer Straße – Berlin-Wartenberg,S-Bahn Berlin BR 481,EMU,1996,2000,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_481,"S-Bahn Berlin: no fixed allocation; BR 481 dominant on Stadtbahn/Nord-Süd lines, BR 480 remnants"
+ME RE4 | Bremen Hbf – Hamburg Hbf,BR 146 + Doppelstockwagen (metronom),loco-hauled,2001,2007,dominant,medium,https://de.wikipedia.org/wiki/Metronom_Eisenbahngesellschaft,metronom: BR 146 push-pull with metronom Dosto
+RB 22 | Gerolstein – Trier Hbf,,,,,,none,,not determined
+S 3 | Hattingen (Ruhr) Mitte – Oberhausen Hbf,Stadler FLIRT 3 (ET 1427/1429),EMU,2012,2019,dominant,medium,https://en.wikipedia.org/wiki/Rhine-Ruhr_S-Bahn,"S2/S3/S9: Stadler FLIRT 3 (ET 1427/1429, 2019); fleet allocation per older Wikipedia data"
+RB 65 | Bingen (Rhein) Hbf – Kaiserslautern Hbf,Alstom Coradia LINT 54,DMU,2012,2014,dominant,low,https://de.wikipedia.org/wiki/Alstom_Coradia_LINT,vlexx diesel network (Nahe/Alsenz); LINT 54/81
+RB 33 | Idar-Oberstein – Mainz Hbf,Alstom Coradia LINT 54,DMU,2012,2014,dominant,low,https://de.wikipedia.org/wiki/Alstom_Coradia_LINT,vlexx diesel network (Nahe/Alsenz); LINT 54/81
+RE 30 | Frankfurt (Main) Hbf – Kassel Hbf,Alstom Coradia Stream HC,EMU,2025,2025,dominant,low,https://www.alstom.com/de/press-releases-news/2022/4/alstom-liefert-neue-doppelstock-zuege-fuer-die-kinzigtalbahn-db-regio,"Main-Weser: 17 Coradia Stream HC ordered (2022); in-service status not verified, Dosto sets before"
+RB 63 | Herrenberg – Tübingen Hbf,Stadler Regio-Shuttle RS1 (BR 650),DMU,1996,1999,dominant,low,https://de.wikipedia.org/wiki/Stadler_Regio-Shuttle_RS1,Ammertalbahn Regio-Shuttle (electrification pending)
+ENO RE30 | Hannover Hbf – Wolfsburg Hbf,Alstom Coradia Continental,EMU,2008,2015,dominant,high,https://de.wikipedia.org/wiki/Alstom_Coradia_Continental,enno (metronom) Coradia Continental
+NWB RS1 | Bremen-Vegesack – Verden (Aller),Alstom Coradia Continental,EMU,2008,2010,dominant,high,https://de.wikipedia.org/wiki/Alstom_Coradia_Continental,"Regio-S-Bahn Bremen/Niedersachsen: 35 Coradia Continental (2010, refurbished 2022); FLIRT 3 XL supplements"
+RB 40 | Biederitz – Braunschweig Hbf,Bombardier Talent 2 (BR 442),EMU,2010,2014,dominant,low,https://de.wikipedia.org/wiki/Bombardier_Talent_2,electric regional service Sachsen-Anhalt/Thüringen; Talent 2 assumed
+RB 52 | Dortmund Hbf – Lüdenscheid,Alstom Coradia LINT 41 (BR 648),DMU,2000,2005,dominant,low,https://de.wikipedia.org/wiki/Alstom_Coradia_LINT,DB Regio NRW diesel network; LINT 41 assumed
+RB 64 | Gronau (Westf) – Münster (Westf) Hbf,Alstom Coradia LINT 41 (BR 648),DMU,2000,2005,dominant,low,https://de.wikipedia.org/wiki/Alstom_Coradia_LINT,DB Regio NRW diesel network; LINT 41 assumed
+MEX 18 | Heilbronn Hbf – Tübingen Hbf,Bombardier Talent 2 (BW-Landesfahrzeuge),EMU,2010,2019,dominant,medium,https://de.wikipedia.org/wiki/SWEG_Bahn_Stuttgart,SWEG Bahn Stuttgart (ex-Abellio) Talent 2
+RE 2 | Hof Hbf – München Hbf,Siemens Vectron/ER20 + Reisezugwagen (alex),loco-hauled,2010,2012,dominant,low,https://de.wikipedia.org/wiki/Alex_(Zug),alex München–Regensburg–Hof loco-hauled
+RE 3 | Berlin Hauptbahnhof – Stralsund Hbf,BR 182/112 + Doppelstockwagen (modernisiert),loco-hauled,1992,2001,dominant,medium,https://de.wikipedia.org/wiki/Netz_Elbe-Spree,DB Regio Nord-Süd: loco-hauled Dosto; Stadler KISS for Nord-Süd 2 presented 2026
+RE 42 | Essen Hbf – Münster (Westf) Hbf,,,,,,none,,not determined
+RB 87 | Donauwörth – München Hbf,Siemens Mireo (BR 2463),EMU,2019,2022,dominant,medium,https://www.railvolution.net/news/mireo-and-desiro-hc-emus-for-gaby-on-test,"Arverio (ex-Go-Ahead) Bayern Augsburger Netze: Mireo, coupled with Desiro HC (BR 2462) on RE9"
+RE 1 | Frankfurt (Oder) – Magdeburg Hbf,Siemens Desiro HC,EMU,2017,2022,dominant,high,https://de.wikipedia.org/wiki/Netz_Elbe-Spree,ODEG RE1 Desiro HC (6/8-car)
+RE 90 | Nürnberg Hbf – Stuttgart Hbf,Stadler FLIRT 3,EMU,2012,2019,dominant,medium,https://de.wikipedia.org/wiki/Stadler_FLIRT,Arverio (ex-Go-Ahead) Baden-Württemberg FLIRT 3
+S 6 | Darmstadt Hbf – Groß Karben,ET 423,EMU,1998,2000,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_423,S-Bahn Rhein-Main: ET 423 (~100 units) and ET 430 (~91 units) mixed on all lines; no line-fixed allocation
+RE 16 | Erfurt Hbf – Halle (Saale) Hbf,Bombardier Talent 2 (BR 442),EMU,2010,2015,dominant,medium,https://de.wikipedia.org/wiki/Bombardier_Talent_2,Abellio Mitteldeutschland (Saale-Thüringen-Südharz) Talent 2
+S 1 | Forchheim (Oberfr) – Neumarkt (Oberpf),Alstom Coradia Continental (BR 1440),EMU,2008,2020,dominant,medium,https://en.wikipedia.org/wiki/Nuremberg_S-Bahn,"S-Bahn Nürnberg S1: Coradia Continental 1440 (2017-20) dominant, Talent 2 also"
+RB 43 | Dorsten – Dortmund Hbf,Alstom Coradia LINT 41 (BR 648),DMU,2000,2005,dominant,low,https://de.wikipedia.org/wiki/Alstom_Coradia_LINT,DB Regio NRW diesel network; LINT 41 assumed
+RE 1 | Karlsruhe Hbf – Stuttgart Hbf,Stadler FLIRT 3,EMU,2012,2019,dominant,low,https://de.wikipedia.org/wiki/Stadler_FLIRT,Arverio BW FLIRT 3 assumed
+RE 6 | Aulendorf – Stuttgart Hbf,,,,,,none,,not determined
+RE 75 | Oberstdorf – Ulm Hbf,RegioSwinger (BR 612),DMU,1998,2000,dominant,low,https://de.wikipedia.org/wiki/DB-Baureihe_612,Allgäu diesel; RegioSwinger assumed
+MEX 17a | Pforzheim Hbf – Stuttgart Hbf,Bombardier Talent 2 (BW-Landesfahrzeuge),EMU,2010,2019,dominant,medium,https://de.wikipedia.org/wiki/SWEG_Bahn_Stuttgart,SWEG Bahn Stuttgart (ex-Abellio) Talent 2
+S 4 | Markkleeberg-Gaschwitz – Torgau,Bombardier Talent 2 (BR 1442),EMU,2010,2013,dominant,high,https://de.wikipedia.org/wiki/S-Bahn_Mitteldeutschland,S-Bahn Mitteldeutschland: Talent 2 BR 1442 (2013-); Mireo ordered as replacement later
+HLB RB93 | Aue-Wingeshausen – Betzdorf (Sieg),Alstom Coradia LINT 41 (BR 648),DMU,2000,2014,dominant,low,https://de.wikipedia.org/wiki/Alstom_Coradia_LINT,HLB diesel networks; LINT 41 assumed
+BRB RB13 | Augsburg Hbf – Ingolstadt Hbf,Alstom Coradia LINT 54,DMU,2012,2020,dominant,low,https://de.wikipedia.org/wiki/Alstom_Coradia_LINT,BRB diesel; LINT 54 assumed
+S 4 | Bennemühlen – Hildesheim Hbf,Stadler FLIRT 3 XL,EMU,2021,2022,dominant,medium,https://de.wikipedia.org/wiki/S-Bahn_Hannover,S-Bahn Hannover (Transdev since Dec 2021): FLIRT 3 XL; ET 424/1440 as supplements
+RB 20 | Stolberg (Rheinl) Hbf – Stolberg (Rheinl) Hbf,Bombardier Talent (BR 643),DMU,1996,2004,dominant,medium,https://de.wikipedia.org/wiki/Euregiobahn,"euregiobahn, DB Regio Talent DMU"
+RE 1 | Frankfurt (Oder) – Möser,Siemens Desiro HC,EMU,2017,2022,dominant,high,https://de.wikipedia.org/wiki/Netz_Elbe-Spree,ODEG RE1 Desiro HC (6/8-car)
+RB 6 | Mittenwald – München Hbf,Bombardier Talent 2 (BR 442),EMU,2010,2011,dominant,medium,https://de.wikipedia.org/wiki/Bombardier_Talent_2,Werdenfelsbahn DB Regio Talent 2
+RB 41 | Eisenach Hbf – Neuhaus-Igelshieb,Stadler Regio-Shuttle RS1 (BR 650),DMU,1996,2000,dominant,low,https://de.wikipedia.org/wiki/Stadler_Regio-Shuttle_RS1,Süd-Thüringen-Bahn Regio-Shuttle assumed
+WFB RE70 | Bielefeld Hbf – Braunschweig Hbf,Stadler FLIRT 3,EMU,2012,2017,dominant,medium,https://de.wikipedia.org/wiki/Stadler_FLIRT,WestfalenBahn Mittelland-Netz FLIRT 3
+RB 22 | Leipzig Hbf – Saalfeld (Saale),,,,,,none,,not determined
+RE 22 | Flughafen München – Regensburg Hbf,Siemens Mireo,EMU,2019,2024,dominant,low,https://www.railwaygazette.com/traction-and-rolling-stock/db-regio-orders-desiro-hc-and-mireo-emus/58406.article,Flughafen-Express (ÜFEX): DB Mireo per Donau-Isar contract; Talent 2 substitutes
+BRB RE5 | Freilassing – München Hbf,Stadler FLIRT 3,EMU,2012,2013,dominant,high,https://de.wikipedia.org/wiki/Stadler_FLIRT,BRB (ex-Meridian) FLIRT 3
+HLB RE98 | Frankfurt (Main) Hbf – Kassel Hbf,Stadler FLIRT 3,EMU,2012,2015,dominant,low,https://de.wikipedia.org/wiki/Stadler_FLIRT,HLB Mittelhessen/Main-Weser electric; FLIRT 3 assumed
+RE 2 | Karlsruhe Hbf – Konstanz,BR 146.2 + Doppelstockwagen,loco-hauled,2005,2006,dominant,medium,https://de.wikipedia.org/wiki/Schwarzwaldbahn_(Baden),Schwarzwaldbahn DB Regio BR 146.2 + Dosto push-pull
+S 3 | Altdorf (b Nürnberg) – Nürnberg Hbf,Bombardier Talent 2 (BR 442),EMU,2010,2011,dominant,medium,https://en.wikipedia.org/wiki/Nuremberg_S-Bahn,S-Bahn Nürnberg: Talent 2 (2010-12) dominant on S2-S4; Coradia Continental 1440 on S1
+RB 31 | Friedrichshafen Stadt – Radolfzell,,,,,,none,,not determined
+S 9 | Bottrop Hbf – Hagen Hbf,Stadler FLIRT 3 (ET 1427/1429),EMU,2012,2019,dominant,medium,https://en.wikipedia.org/wiki/Rhine-Ruhr_S-Bahn,"S2/S3/S9: Stadler FLIRT 3 (ET 1427/1429, 2019); fleet allocation per older Wikipedia data"
+RB 23 | Erfurt Hbf – Saalfeld (Saale),Bombardier Talent 2 (BR 442),EMU,2010,2014,dominant,low,https://de.wikipedia.org/wiki/Bombardier_Talent_2,electric regional service Sachsen-Anhalt/Thüringen; Talent 2 assumed
+RB 23 | Limburg (Lahn) – Mayen Ost,,,,,,none,,not determined
+ICE | Frankfurt (Main) Hbf – Hamburg-Altona,ICE 4 (BR 412),HST,2014,2019,dominant,medium,https://de.wikipedia.org/wiki/ICE_4,"Hamburg–Frankfurt: ICE 4 dominant, ICE 1 also"
+RB 53 | Bamberg – Schlüchtern,Bombardier Talent 2 (BR 442),EMU,2010,2011,dominant,low,https://de.wikipedia.org/wiki/Bombardier_Talent_2,DB Regio Bayern electric; Talent 2 assumed
+BRB RB54 | Kiefersfelden – München Hbf,Stadler FLIRT 3,EMU,2012,2013,dominant,high,https://de.wikipedia.org/wiki/Stadler_FLIRT,BRB (ex-Meridian) FLIRT 3
+RE 2 | Karlsruhe Hbf – Villingen (Schwarzw),BR 146.2 + Doppelstockwagen,loco-hauled,2005,2006,dominant,medium,https://de.wikipedia.org/wiki/Schwarzwaldbahn_(Baden),Schwarzwaldbahn DB Regio BR 146.2 + Dosto push-pull
+S 8 | Berlin-Grünau – Birkenwerder (b Berlin),S-Bahn Berlin BR 483/484,EMU,2016,2022,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_483,"Ring sub-network (Teilnetz Ring/Süd-Ost): new BR 483/484 dominant since 2021-23, BR 481 also"
+NWB RB58 | Bremen Hbf – Osnabrück Hbf,Alstom Coradia LINT 41 (BR 648),DMU,2000,2007,dominant,medium,https://de.wikipedia.org/wiki/Alstom_Coradia_LINT,NordWestBahn LINT 41
+S 11 | Düsseldorf Flughafen Terminal – Köln-Mülheim,ET 423,EMU,1998,2004,dominant,medium,https://de.wikipedia.org/wiki/S-Bahn_Köln,"S-Bahn Köln S11: ET 423 dominant, ET 422 also (DB 2025)"
+ICE | Berlin Ostbahnhof – München Hbf,ICE 4 (BR 412),HST,2014,2019,dominant,medium,https://de.wikipedia.org/wiki/ICE_4,"line 28 via VDE 8; ICE 4 dominant, ICE T also"
+VIA RE19 | Bocholt – Düsseldorf Hbf,Stadler FLIRT 3,EMU,2012,2016,dominant,medium,https://de.wikipedia.org/wiki/Stadler_FLIRT,"Rhein-IJssel-Express, VIAS (ex-Abellio) FLIRT 3"
+RB 43 | Falkenberg (Elster) – Frankfurt (Oder),,,,,,none,,not determined
+S 5 | Berlin Westkreuz – Berlin-Mahlsdorf,S-Bahn Berlin BR 481,EMU,1996,2000,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_481,"S-Bahn Berlin: no fixed allocation; BR 481 dominant on Stadtbahn/Nord-Süd lines, BR 480 remnants"
+RE 2 | Frankfurt (Main) Hbf – Koblenz Hbf,,,,,,none,,not determined
+S 5 | Berlin Westkreuz – Hoppegarten (Mark),S-Bahn Berlin BR 481,EMU,1996,2000,dominant,medium,https://de.wikipedia.org/wiki/DB-Baureihe_481,"S-Bahn Berlin: no fixed allocation; BR 481 dominant on Stadtbahn/Nord-Süd lines, BR 480 remnants"
+RE 54 | Bamberg – Frankfurt (Main) Hbf,,,,,,none,,not determined
+WBA RB35 | Bayerisch Eisenstein – Plattling,Stadler Regio-Shuttle RS1 (BR 650),DMU,1996,2005,dominant,medium,https://de.wikipedia.org/wiki/Stadler_Regio-Shuttle_RS1,Länderbahn / agilis Regio-Shuttle

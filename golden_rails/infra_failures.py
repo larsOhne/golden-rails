@@ -19,6 +19,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -407,6 +408,83 @@ def residual_fit():
     return out, d
 
 
+def _line_num(line):
+    head = line.partition(" | ")[0].split()
+    return re.sub(r"[^0-9]", "", "".join(head[1:])), head[0] if head else ""
+
+
+def _ends(line):
+    return frozenset(x.strip() for x in line.partition(" | ")[2].split(" – "))
+
+
+def match_fleet(lines: pd.Series, fleet: pd.DataFrame) -> pd.Series:
+    """Index of the fleet row for each observed line key: same line number and same end stations;
+    else same line number and one shared end station (short-turn variants). The product prefix is ignored
+    (its spelling changes between months, e.g. "RE 1" vs "NX RE1")."""
+    exact, partial = {}, {}
+    for i, l in fleet.line.items():
+        num, prod = _line_num(l)
+        cls = "FV" if prod in ("ICE", "IC", "EC", "ECE") else prod
+        exact[(num, _ends(l))] = i
+        for e in _ends(l):
+            partial.setdefault((num, e), i)
+    out = {}
+    for l in lines.unique():
+        num, prod = _line_num(l)
+        ends = _ends(l)
+        i = exact.get((num, ends))
+        if i is None and num:                     # FV runs without line number need both ends
+            for e in ends:
+                i = partial.get((num, e))
+                if i is not None:
+                    break
+        out[l] = i
+    return lines.map(out)
+
+
+def vehicle_fit():
+    """Vehicle-like event and cancellation rates per line against fleet age and traction."""
+    import statsmodels.api as sm
+    import statsmodels.formula.api as smf
+
+    fleet = pd.read_csv(ROOT / "data" / "line_fleet.csv")
+    fleet = fleet[fleet.series.notna()]
+    li = pd.concat([pd.read_parquet(f) for f in sorted(OUT.glob("lines_*.parquet"))])
+    li = li[li.cat.isin(["FV", "NV", "S"])]
+    li["fi"] = match_fleet(li.line, fleet)
+    li = li[li.fi.notna()]
+    g = li.groupby("fi").agg(run_min=("run_min", "sum"), legs=("legs_obs", "sum"), veh=("veh_events", "sum"),
+                             veh_delay=("veh_delay", "sum"), trips=("trips", "sum"), full=("full_cancel", "sum"),
+                             n_tail=("tail_cancel", "sum"), cat=("cat", "first"))
+    d = fleet.join(g, how="inner")
+    d = d[d.trips > 500].copy()
+    d["age"] = 2026 - d.build_year_typical
+    d["log_run"] = np.log(d.run_min)
+    d["veh_per_mio_min"] = 1e6 * d.veh / d.run_min
+    d["tail_per_1000"] = 1000 * d.n_tail / d.trips
+    d["full_per_1000"] = 1000 * d.full / d.trips
+    res = {"n_lines": int(len(d))}
+    for y, expo in (("veh", "run_min"), ("n_tail", "trips"), ("full", "trips")):
+        for spec, data in (("all", d), ("high_medium", d[d.confidence.isin(["high", "medium"])])):
+            m = smf.glm(f"{y} ~ age + C(traction) + C(cat)", data, family=sm.families.NegativeBinomial(alpha=0.5),
+                        offset=np.log(data[expo])).fit(cov_type="HC1")
+            ci = m.conf_int()
+            res[f"{y}_{spec}"] = {"rr_per_10y": float(np.exp(10 * m.params["age"])),
+                                  "lo": float(np.exp(10 * ci.loc["age", 0])),
+                                  "hi": float(np.exp(10 * ci.loc["age", 1])), "p": float(m.pvalues["age"]),
+                                  "n": int(len(data))}
+            print(y, spec, res[f"{y}_{spec}"])
+    d["age_band"] = pd.cut(d.age, [0, 5, 10, 15, 20, 40], labels=["≤5", "6–10", "11–15", "16–20", ">20"])
+    band = d.groupby("age_band", observed=True).apply(lambda x: pd.Series({
+        "lines": len(x), "veh_per_mio_min": 1e6 * x.veh.sum() / x.run_min.sum(),
+        "tail_per_1000": 1000 * x.n_tail.sum() / x.trips.sum(), "full_per_1000": 1000 * x.full.sum() / x.trips.sum()}))
+    print(band.round(2).to_string())
+    res["bands"] = band.reset_index().astype({"age_band": str}).to_dict("records")
+    (RES / "vehicle_failure_rates.json").write_text(json.dumps(res, indent=2, default=float))
+    d.to_csv(RES / "vehicle_failure_lines.csv", index=False)
+    return res, d
+
+
 if __name__ == "__main__":
     {"events": events, "legs": legs, "fit": fit, "segments": segment_technology,
-     "residual": residual_fit}[sys.argv[1]]()
+     "residual": residual_fit, "vehicles": vehicle_fit}[sys.argv[1]]()
