@@ -1033,7 +1033,7 @@ def simulate_day(net: Network, trains: list[Train], dm: DisruptionModel, seed: i
             if tr.ttype != "GV":
                 cat = tr.ttype
                 key = (tr.stops[0], tr.group)
-                if rng.random() < dm.p_fail_pre.get(cat, 0.0) * dm.f_fail:
+                if rng.random() < dm.p_fail_pre.get(cat, 0.0) * dm.f_fail * net.fleet_mult.get(tr.group, 1.0):
                     u = free_unit(key, t)
                     if u is not None:
                         reserve_units[key][u] = math.inf
@@ -1159,7 +1159,8 @@ def simulate_day(net: Network, trains: list[Train], dm: DisruptionModel, seed: i
 
         # vehicle breakdown en route: the train blocks its track, the rest of the trip is cancelled
         if tr.ttype != "GV":
-            pf = dm.fail_per_km.get(tr.ttype, 0.0) * dm.f_fail * net.segments[sid].length / nbk
+            pf = dm.fail_per_km.get(tr.ttype, 0.0) * dm.f_fail * net.fleet_mult.get(tr.group, 1.0) \
+                * net.segments[sid].length / nbk
             if pf > 0 and rng.random() < pf:
                 tf = te + ract * rng.random()
                 dur = dm.median_breakdown * math.exp(rng.gauss(0, 0.6))

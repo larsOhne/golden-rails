@@ -105,6 +105,9 @@ class Network:
     reserves: dict = field(default_factory=dict)      # (node, group) -> hot reserve train sets
     bg_file: str | None = None                        # background calls (single-node trains) of the timetable
     fault_new: float = 1.0                            # fault multiplier of a corridor with electronic interlocking
+    fleet_mult: dict = field(default_factory=dict)    # fleet group -> vehicle failure multiplier (fleet age)
+    fleet_new: float = 1.0                            # multiplier of a renewed fleet (post-teething age)
+    fleet_old: dict = field(default_factory=dict)     # fleet group -> (share of old units, multiplier of those)
 
     def __post_init__(self):
         self.rebuild()
@@ -118,7 +121,8 @@ class Network:
     def copy(self) -> "Network":
         return Network(self.nodes, copy.deepcopy(self.segments), node_cap=copy.deepcopy(self.node_cap),
                        fitted=set(self.fitted), reserves=dict(self.reserves), bg_file=self.bg_file,
-                       fault_new=self.fault_new)
+                       fault_new=self.fault_new, fleet_mult=dict(self.fleet_mult), fleet_new=self.fleet_new,
+                       fleet_old=dict(self.fleet_old))
 
     # ------------------------------------------------------------------
     def run_minutes(self, seg: Segment, ttype: str, train_vmax: float | None = None) -> float:
@@ -206,6 +210,11 @@ class Network:
                 self.node_cap[parts[1]].groups += int(parts[2])
             elif parts[0] == "netcs":           # ETCS in the node
                 self.node_cap[parts[1]].etcs = True
+            elif parts[0] == "renew":           # renew:<group>: units older than 15 years replaced by new ones
+                g = parts[1]
+                sh, m_old = self.fleet_old.get(g, (0.0, 1.0))
+                cur = self.fleet_mult.get(g, 1.0)
+                self.fleet_mult[g] = cur - sh * m_old + sh * self.fleet_new
             elif parts[0] == "lst":             # lst:<segment>: relay / mechanical interlocking replaced (ESTW/DSTW)
                 self.segments[parts[1]].fault_mult = self.fault_new
             else:
@@ -257,6 +266,14 @@ def load_network(data_dir: Path = DATA, runtime: bool = True) -> Network:
                 segs[r["segment"]].f_reg = float(r["factor_reg"])
     net = Network(nodes, segs, node_cap=load_node_capacity(data_dir, nodes, segs))
     load_fault_rates(net, data_dir)
+    try:
+        from .fleet import fleet_failure_multipliers
+        mult, new, g = fleet_failure_multipliers()
+        mean = (g.mult * g.lines).sum() / g.lines.sum()
+        net.fleet_mult, net.fleet_new = mult, new
+        net.fleet_old = {k: (float(r.old_share), float(r.mult_old / mean)) for k, r in g.iterrows()}
+    except FileNotFoundError:
+        pass
     return net
 
 

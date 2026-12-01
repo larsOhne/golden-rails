@@ -52,6 +52,31 @@ def bound(per_month=4):
     print(json.dumps(out, indent=2))
 
 
+def fleet_bound(per_month=4):
+    """Fleet renewal: all units older than 15 years replaced (per group and all), and no vehicle failures."""
+    from . import fleet
+    from .sim import build_trains, month_timetable
+    net = load_network()
+    tt, bg = month_timetable("2026-05")
+    net.bg_file = str(bg)
+    sizes = fleet.fleet_sizes(build_trains(net, tt_file=tt))
+    groups = [g for g, (sh, _) in net.fleet_old.items() if sh > 0 and g in sizes]
+    tasks = [("BASE", "", per_month, 120_000), ("RENEW-ALL", ";".join(f"renew:{g}" for g in groups), per_month, 120_000)]
+    tasks += [(f"RENEW-{g}", f"renew:{g}", per_month, 120_000) for g in groups]
+    res = run_many(tasks, ckpt="fleet")
+    res.update(run_many([("NO-VEH-FAIL", "", per_month, 120_000)], dm=DisruptionModel(f_fail=0.0),
+                        ckpt="fleet_nofail"))
+    out = _summ(res)
+    for g in groups:
+        sh = net.fleet_old[g][0]
+        n = sizes[g] * sh
+        price = M.vehicle_price(g)
+        out[f"RENEW-{g}"].update({"vehicles": n, "capex_meur": n * price,
+                                  "annual_cost_meur": n * price * M.annuity(M.LIFE["vehicle"])})
+    (RES / "fleet_bound.json").write_text(json.dumps(out, indent=2))
+    print(json.dumps(out, indent=2))
+
+
 def catalogue():
     net = load_network()
     tech = pd.read_csv(M.DATA / "segment_technology.csv").set_index("segment")
@@ -72,7 +97,7 @@ def catalogue():
 def corridors(per_month=4):
     cat = catalogue()
     tasks = [("BASE", "", per_month, 110_000)] + [(c.id, c.changes, per_month, 110_000) for c in cat.itertuples()]
-    res = run_many(tasks, ckpt="lst")
+    res = run_many(tasks, ckpt="lst_corr")
     out = summarise(cat, res)
     out.to_csv(RES / "lst_corridors.csv", index=False)
     print(out[["id", "name", "capex_meur", "pax_min_saved_per_day", "se_per_day", "kpi_paxmin_per_keur"]]
@@ -80,4 +105,4 @@ def corridors(per_month=4):
 
 
 if __name__ == "__main__":
-    {"bound": bound, "corridors": corridors}[sys.argv[1]]()
+    {"bound": bound, "corridors": corridors, "fleet": fleet_bound}[sys.argv[1]]()

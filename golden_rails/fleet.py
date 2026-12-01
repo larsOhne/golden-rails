@@ -173,3 +173,59 @@ def group_category(group: str) -> str:
     if group == "Güterverkehr":
         return "GV"
     return "NV"
+
+
+# --------------------------------------------------------------------------- fleet age and failures
+# en-route breakdowns (tail-cancelled runs, infrastructure incidents removed) rise by 19 % per 10 years of fleet
+# age (infra_failures.vehicle_fit, 230 lines, 95 % CI 6-33 %); new series have teething troubles in their first
+# ~5 years, after that the rate is lowest. A renewed fleet is counted at the post-teething age RENEWED_AGE.
+FAIL_PER_YEAR = float(__import__("os").environ.get("GR_FAIL_PER_YEAR", 0.0174))   # ln(1.19) / 10
+OLD_AGE = 15
+RENEWED_AGE = 8.0
+CURRENT_YEAR = 2026
+
+
+def _brand_group(product: str, cat: str) -> str:
+    if product in ("ICE",):
+        return "Fernverkehr ICE"
+    if product in ("IC", "EC", "ECE"):
+        return "Fernverkehr IC/EC"
+    if product == "S":
+        return "S-Bahn S"
+    return f"RE/RB {product}"
+
+
+def fleet_age_table(path=None):
+    """Per fleet group: run-time weighted failure multiplier exp(b * age) of its lines and the share of old units."""
+    import math
+
+    import pandas as pd
+    from pathlib import Path
+    root = Path(__file__).resolve().parent.parent
+    f = pd.read_csv(path or root / "data" / "line_fleet.csv")
+    f = f[f.series.notna() & f.build_year_typical.notna()]
+    top = pd.read_csv(root / "results" / "vehicle_failure_lines.csv")[["line", "run_min"]] \
+        if (root / "results" / "vehicle_failure_lines.csv").exists() else None
+    if top is not None:
+        f = f.merge(top, on="line", how="left")
+    f["run_min"] = f.get("run_min", pd.Series(1.0, index=f.index)).fillna(f.get("run_min", pd.Series(1.0)).median())
+    f["age"] = CURRENT_YEAR - f.build_year_typical
+    f["product"] = f.line.str.split().str[0]
+    f["group"] = [_brand_group(p, "") for p in f["product"]]
+    f["mult"] = [math.exp(FAIL_PER_YEAR * a) for a in f.age]
+    f["old"] = (f.age > OLD_AGE).astype(float)
+    g = f.groupby("group").apply(lambda x: pd.Series({
+        "mult": (x.mult * x.run_min).sum() / x.run_min.sum(), "old_share": (x.old * x.run_min).sum() / x.run_min.sum(),
+        "mult_old": (x.mult * x.run_min * x.old).sum() / max((x.run_min * x.old).sum(), 1e-9),
+        "age": (x.age * x.run_min).sum() / x.run_min.sum(), "lines": len(x)}))
+    return g
+
+
+def fleet_failure_multipliers():
+    """group -> failure multiplier relative to the fleet mean (mean 1, so the calibrated rates stay)."""
+    import math
+    g = fleet_age_table()
+    mean = (g.mult * g.lines).sum() / g.lines.sum()
+    out = {k: float(v / mean) for k, v in g.mult.items()}
+    new = math.exp(FAIL_PER_YEAR * RENEWED_AGE) / mean
+    return out, new, g
