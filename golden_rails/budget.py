@@ -90,5 +90,51 @@ def run(per_month=2, procs=4):
     return df
 
 
+def _scaled(f, keys=None):
+    """All (or the given) sources scaled by factor f."""
+    out = {}
+    for key, (_, ov) in SOURCES.items():
+        if keys and key not in keys:
+            continue
+        for k, v in ov.items():
+            base = getattr(_dm, k)
+            if isinstance(v, dict):
+                cur = out.get(k, dict(base))
+                out[k] = {c: (base[c] * f if v[c] == 0 and c in base else cur[c]) for c in base}
+            else:
+                out[k] = base * f
+    return out
+
+
+PORTFOLIO = None
+
+
+def scaled(per_month=2, procs=4):
+    """Punctuality when every source is reduced by the same factor, without and with the greedy portfolio."""
+    seed = 130_000
+    port = pd.read_csv(RES / "year_portfolio.csv")
+    cand = pd.read_csv(RES / "year_candidates.csv").set_index("id")
+    ch = ";".join(cand.loc[i, "changes"] for i in port.id.dropna() if i in cand.index)
+    tasks = [("BASE", "", per_month, seed)]
+    for f in (0.75, 0.5, 0.3, 0.2, 0.1, 0.05):
+        tasks.append((f"all:{f}", "", per_month, seed, _scaled(f)))
+        tasks.append((f"all:{f}+P", ch, per_month, seed, _scaled(f)))
+    tasks.append(("P", ch, per_month, seed))
+    res = run_many(tasks, procs, ckpt="budget")
+    rows = []
+    for t in tasks:
+        r = res[t[0]]["runs"]
+        rows.append({"id": t[0], "pax_delay_min_day": np.mean([x["pax_delay_min"] for x in r]),
+                     "pax_punct": np.mean([x["pax_punct"] for x in r]), "punct_FV": np.mean([x["punct_FV"] for x in r]),
+                     "punct_NV": np.mean([x["punct_NV"] for x in r]), "punct_S": np.mean([x["punct_S"] for x in r])})
+    df = pd.DataFrame(rows)
+    df.to_csv(RES / "delay_budget_scaled.csv", index=False)
+    print(df.round(3).to_string(index=False))
+    return df
+
+
 if __name__ == "__main__":
-    run(*(int(a) for a in sys.argv[1:]))
+    if sys.argv[1:2] == ["scaled"]:
+        scaled()
+    else:
+        run(*(int(a) for a in sys.argv[1:]))
