@@ -4,3 +4,4 @@ __pycache__/
 results/*.log
 data/raw/
 results/ckpt/
+data/infra_failures/

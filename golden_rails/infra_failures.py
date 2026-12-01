@@ -1,0 +1,308 @@
+"""Infrastructure failure rate by signalling technology, estimated from DB delay data and OSM.
+
+1. Incidents (``events``): the DB data have no delay causes. An infrastructure incident shows up as several
+   different trains losing time on the same stretch between two consecutive stations at the same time.
+   An *incident hour* on a stretch (both directions pooled) is an hour in which at least ``MIN_TRAINS`` different
+   trains gain at least ``MIN_GAIN`` minutes between the two stations; consecutive incident hours form one
+   incident. Single late trains (vehicle faults, dwell) do not count.
+2. Technology (``legs``): each stretch is routed on the OSM network; the main signals on the route give the
+   share of mechanical (semaphore), relay (Hp/Sv light signals) and electronic (Ks, ETCS) signalling.
+3. Rate ratio (``fit``): Poisson / negative-binomial regression of incidents per stretch with exposure
+   (days observed), controlling for traffic (trains per day), length, train mix, line speed and electrification.
+   exp(coefficient of the mechanical share) = incident rate of an all-mechanical stretch relative to an
+   all-electronic one with otherwise equal characteristics.
+
+    python -m golden_rails.infra_failures events     # incidents per month (~2 min per month)
+    python -m golden_rails.infra_failures legs       # OSM routing and technology shares of the stretches
+    python -m golden_rails.infra_failures fit
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pyarrow.parquet as pq
+
+from .data_delays import category
+from .observed_agg import YEAR
+
+ROOT = Path(__file__).resolve().parent.parent
+RAW = ROOT / "data" / "raw"
+OUT = ROOT / "data" / "infra_failures"
+RES = ROOT / "results"
+MIN_GAIN = 5.0          # min lost between two consecutive stations
+MIN_TRAINS = 2          # different trains in the same hour
+MIN_DAY_TRAINS = 8      # stretches with fewer trains per day are dropped (no detection power)
+
+
+def _load(month):
+    cols = ["station_name", "eva", "train_type", "train_number", "train_line_station_num", "id",
+            "arrival_planned_time", "arrival_change_time", "departure_planned_time", "departure_change_time",
+            "arrival_is_canceled", "departure_is_canceled", "is_replacement_train", "is_additional_stop"]
+    df = pq.read_table(RAW / "delays" / f"data-{month}.parquet", columns=cols).to_pandas()
+    df = df[~df.is_replacement_train.fillna(False) & ~df.is_additional_stop.fillna(False)]
+    df["cat"] = category(df.train_type)
+    df = df[df.cat != "DROP"]
+    df["trip"] = df["id"].str.rsplit("-", n=1).str[0].astype("category").cat.codes
+    df["train"] = (df.train_type + df.train_number.astype(str)).astype("category").cat.codes
+    df = df.drop(columns=["id", "train_number", "is_replacement_train", "is_additional_stop"])
+    for c in ("station_name", "eva", "cat", "train_type"):
+        df[c] = df[c].astype("category")
+    df["arr_delay"] = (df.arrival_change_time.fillna(df.arrival_planned_time)
+                       - df.arrival_planned_time).dt.total_seconds() / 60
+    df["dep_delay"] = (df.departure_change_time.fillna(df.departure_planned_time)
+                       - df.departure_planned_time).dt.total_seconds() / 60
+    df.loc[df.arrival_is_canceled.fillna(False), "arr_delay"] = np.nan
+    df.loc[df.departure_is_canceled.fillna(False), "dep_delay"] = np.nan
+    return df.sort_values(["trip", "train_line_station_num"])
+
+
+def legs_of_month(month):
+    """One row per train and stretch between two consecutive stops."""
+    df = _load(month)
+    df = df.drop(columns=["arrival_change_time", "departure_change_time", "arrival_is_canceled",
+                          "departure_is_canceled", "train_type"])
+    same = df.trip.values[1:] == df.trip.values[:-1]
+    ia = np.flatnonzero(same)
+    a, b = df.iloc[ia], df.iloc[ia + 1]
+    ok = (a.departure_planned_time.notna().values & b.arrival_planned_time.notna().values)
+    a, b = a[ok], b[ok]
+    run = pd.Series(b.arrival_planned_time.values - a.departure_planned_time.values).dt.total_seconds() / 60
+    leg = pd.DataFrame({
+        "a": a.station_name.astype(str).values, "b": b.station_name.astype(str).values,
+        "eva_a": a.eva.astype(str).values, "eva_b": b.eva.astype(str).values,
+        "train": a.train.values, "cat": a.cat.astype(str).values,
+        "t": a.departure_planned_time.values, "run_min": run.values,
+        "gain": b.arr_delay.values - a.dep_delay.values})
+    del df, a, b
+    leg = leg[(leg.run_min > 0) & (leg.run_min < 60)]
+    leg["key"] = np.where(leg.a < leg.b, leg.a + "|" + leg.b, leg.b + "|" + leg.a)
+    leg["key"] = leg.key.astype("category")
+    return leg
+
+
+def events_of_month(month):
+    leg = legs_of_month(month)
+    leg["day"] = leg.t.dt.normalize()
+    leg["hour"] = leg.t.dt.floor("h")
+    # exposure and characteristics per stretch
+    expo = leg.groupby("key", observed=True).agg(trains=("train", "size"), days=("day", "nunique"),
+                                  share_FV=("cat", lambda c: (c == "FV").mean()),
+                                  share_S=("cat", lambda c: (c == "S").mean()),
+                                  run_min=("run_min", "median"),
+                                  eva_a=("eva_a", "first"), eva_b=("eva_b", "first"),
+                                  a=("a", "first"), b=("b", "first"))
+    hit = leg[leg.gain >= MIN_GAIN]
+    h = hit.groupby(["key", "hour"], observed=True).agg(n=("train", "nunique"), gain=("gain", "sum"),
+                                                                      gmax=("gain", "max")).reset_index()
+    h = h[h.n >= MIN_TRAINS].copy()
+    h["key"] = h.key.astype(str)
+    h = h.sort_values(["key", "hour"])
+    # consecutive incident hours -> one incident
+    new = (h.key != h.key.shift()) | ((h.hour - h.hour.shift()) > pd.Timedelta("1h"))
+    h["event"] = new.cumsum()
+    ev = h.groupby("event").agg(key=("key", "first"), start=("hour", "first"), hours=("hour", "size"),
+                                trains=("n", "sum"), nmax=("n", "max"), delay_min=("gain", "sum"),
+                                gain_max=("gmax", "max")).reset_index(drop=True)
+    ev["month"] = month
+    expo["month"] = month
+    return ev, expo.reset_index()
+
+
+def events():
+    OUT.mkdir(parents=True, exist_ok=True)
+    for m in YEAR:
+        f = OUT / f"events_{m}.parquet"
+        if f.exists():
+            continue
+        ev, expo = events_of_month(m)
+        ev.to_parquet(f, index=False)
+        expo.to_parquet(OUT / f"exposure_{m}.parquet", index=False)
+        print(f"{m}: {len(ev)} incidents on {expo.key.nunique()} stretches", flush=True)
+
+
+# ------------------------------------------------------------------ OSM technology per stretch
+def _station_coords():
+    st = pd.read_parquet(RAW / "osm" / "stations_de.parquet")
+    by_uic = st.dropna(subset=["uic_ref"]).drop_duplicates("uic_ref").set_index("uic_ref")[["lat", "lon"]]
+    by_name = st.drop_duplicates("name").set_index("name")[["lat", "lon"]]
+    return by_uic, by_name
+
+
+def legs():
+    """Route every stretch with enough traffic on OSM and count the main signals by generation."""
+    from scipy.sparse.csgraph import dijkstra
+
+    from .osm_network import RailGraph, load_rail, xy
+
+    expo = pd.concat([pd.read_parquet(f) for f in sorted(OUT.glob("exposure_*.parquet"))])
+    agg = expo.groupby("key").agg(trains=("trains", "sum"), days=("days", "sum"), share_FV=("share_FV", "mean"),
+                                  share_S=("share_S", "mean"), run_min=("run_min", "median"),
+                                  eva_a=("eva_a", "first"), eva_b=("eva_b", "first"), a=("a", "first"),
+                                  b=("b", "first")).reset_index()
+    agg["trains_day"] = agg.trains / agg.days
+    agg = agg[agg.trains_day >= MIN_DAY_TRAINS]
+    by_uic, by_name = _station_coords()
+
+    def coord(eva, name):
+        e = str(eva).split(".")[0] if pd.notna(eva) else None
+        if e and e in by_uic.index:
+            return by_uic.loc[e]
+        if name in by_name.index:
+            return by_name.loc[name]
+        return None
+
+    df = load_rail()
+    G = RailGraph(df)
+    sig = pd.read_parquet(RAW / "osm" / "signals_de.parquet")
+    sig_gen = dict(zip(sig.node_id, sig.gen))
+    way_nodes = df.node_ids.to_numpy()
+    g = G._graph(False)
+    rows = []
+    for i, r in enumerate(agg.itertuples()):
+        ca, cb = coord(r.eva_a, r.a), coord(r.eva_b, r.b)
+        if ca is None or cb is None:
+            continue
+        axy, bxy = np.array(xy(ca.lat, ca.lon)), np.array(xy(cb.lat, cb.lon))
+        straight = float(np.hypot(*(axy - bxy)))
+        if straight < 0.3 or straight > 60:
+            continue
+        sa = G.tree.query_ball_point(axy, 1.0)
+        sb = G.tree.query_ball_point(bxy, 1.0)
+        if not sa or not sb:
+            continue
+        dist, pred, _ = dijkstra(g, indices=sa, return_predecessors=True, min_only=True, limit=3 * straight + 3)
+        off = np.hypot(*(G.coords[sb] - bxy).T)
+        best = sb[int(np.argmin(dist[sb] + off))]
+        if not np.isfinite(dist[best]):
+            continue
+        path = [best]
+        while pred[path[-1]] >= 0:
+            path.append(pred[path[-1]])
+        pairs = set(zip(path[:-1], path[1:])) | set(zip(path[1:], path[:-1]))
+        ways = set(G.e_way[[k for k, (u, v) in enumerate(zip(G.e_from, G.e_to)) if (u, v) in pairs]]) \
+            if len(pairs) < 0 else None
+        # faster: edges of the path via a lookup built once
+        if not hasattr(G, "_lk"):
+            G._lk = {(u, v): k for k, (u, v) in enumerate(zip(G.e_from, G.e_to))}
+            G._lk.update({(v, u): k for (u, v), k in list(G._lk.items())})
+        ways = {G.e_way[G._lk[p]] for p in zip(path[:-1], path[1:]) if p in G._lk}
+        cnt = {"mechanical": 0, "relay": 0, "electronic": 0, "other": 0}
+        for w in ways:
+            for n in way_nodes[w]:
+                gname = sig_gen.get(n)
+                if gname:
+                    cnt[gname] += 1
+        sub = df.iloc[list(ways)]
+        L = sub.length_km.sum()
+        rows.append({"key": r.key, "km": float(dist[best]), "km_ways": L, "straight_km": straight,
+                     "trains_day": r.trains_day, "days": r.days, "share_FV": r.share_FV, "share_S": r.share_S,
+                     "run_min": r.run_min,
+                     "electrified": float((sub.is_el * sub.length_km).sum() / L) if L > 0 else np.nan,
+                     "speed": float(np.nanmedian(sub.speed)) if len(sub) else np.nan,
+                     "etcs_lzb": float(((sub.is_etcs | sub.is_lzb) * sub.length_km).sum() / L) if L > 0 else np.nan,
+                     **{f"n_{k}": v for k, v in cnt.items()}})
+        if i % 500 == 0:
+            print(f"{i}/{len(agg)}", flush=True)
+    out = pd.DataFrame(rows)
+    out.to_parquet(OUT / "legs.parquet", index=False)
+    print(f"{len(out)} stretches routed", flush=True)
+    return out
+
+
+def segment_technology():
+    """Signalling generation shares on the OSM route of every model corridor -> data/segment_technology.csv."""
+    from .network import load_network
+    from .osm_network import RailGraph, load_rail, xy
+
+    net = load_network()
+    df = load_rail()
+    G = RailGraph(df)
+    lk = {}
+    for i, (u, v) in enumerate(zip(G.e_from, G.e_to)):
+        lk.setdefault((u, v), i)
+        lk.setdefault((v, u), i)
+    sig = pd.read_parquet(RAW / "osm" / "signals_de.parquet")
+    sig_gen = dict(zip(sig.node_id, sig.gen))
+    way_nodes = df.node_ids.to_numpy()
+    rows = []
+    for s in net.segments.values():
+        a = np.array(xy(net.nodes.loc[s.a, "lat"], net.nodes.loc[s.a, "lon"]))
+        b = np.array(xy(net.nodes.loc[s.b, "lat"], net.nodes.loc[s.b, "lon"]))
+        res = G.path(a, b, prefer_hs="NBS" in s.note)
+        cnt = {"mechanical": 0, "relay": 0, "electronic": 0}
+        if res is not None:
+            nodes, _ = res
+            ways = {G.e_way[lk[p]] for p in zip(nodes[:-1], nodes[1:]) if p in lk}
+            for w in ways:
+                for n in way_nodes[w]:
+                    g = sig_gen.get(n)
+                    if g in cnt:
+                        cnt[g] += 1
+        tot = sum(cnt.values())
+        rows.append({"segment": s.id, "n_signals": tot,
+                     **{f"sh_{k}": (v / tot if tot else np.nan) for k, v in cnt.items()}})
+    out = pd.DataFrame(rows)
+    out.to_csv(ROOT / "data" / "segment_technology.csv", index=False)
+    print(out.describe().to_string())
+    return out
+
+
+# ------------------------------------------------------------------ regression
+def dataset(min_signals=3):
+    lg = pd.read_parquet(OUT / "legs.parquet")
+    ev = pd.concat([pd.read_parquet(f) for f in sorted(OUT.glob("events_*.parquet"))])
+    n = ev.groupby("key").agg(events=("start", "size"), ev_hours=("hours", "sum"), ev_delay=("delay_min", "sum"))
+    d = lg.merge(n, left_on="key", right_index=True, how="left").fillna({"events": 0, "ev_hours": 0, "ev_delay": 0})
+    sig = d[["n_mechanical", "n_relay", "n_electronic"]].sum(axis=1)
+    d = d[(sig >= min_signals) & (d.km > 0.3) & (d.km < 3 * d.straight_km + 3)].copy()
+    for k in ("mechanical", "relay", "electronic"):
+        d[f"sh_{k}"] = d[f"n_{k}"] / sig[d.index]
+    d["log_trains"] = np.log(d.trains_day)
+    d["log_km"] = np.log(d.km)
+    d["log_speed"] = np.log(d.speed.clip(30, 300).fillna(100))
+    d["electrified"] = d.electrified.fillna(1.0)
+    d["dominant"] = d[["sh_mechanical", "sh_relay", "sh_electronic"]].idxmax(axis=1).str[3:]
+    return d
+
+
+def fit(min_signals=3):
+    import statsmodels.api as sm
+    import statsmodels.formula.api as smf
+
+    d = dataset(min_signals)
+    form = "events ~ sh_mechanical + sh_relay + log_trains + log_km + share_FV + share_S + log_speed + electrified"
+    off = np.log(d.days)
+    res = {}
+    pois = smf.glm(form, d, family=sm.families.Poisson(), offset=off).fit(cov_type="HC1")
+    nb = smf.negativebinomial(form, d, offset=off).fit(disp=0, maxiter=200)
+    for name, m in (("poisson", pois), ("negbin", nb)):
+        ci = m.conf_int()
+        res[name] = {k: {"rate_ratio": float(np.exp(m.params[k])), "lo": float(np.exp(ci.loc[k, 0])),
+                         "hi": float(np.exp(ci.loc[k, 1])), "p": float(m.pvalues[k])}
+                     for k in ("sh_mechanical", "sh_relay", "log_trains", "log_km")}
+    # robustness: more conservative incident definition is handled by rerunning events with other thresholds;
+    # here: dominant-technology groups and severity per incident
+    grp = d.groupby("dominant").agg(stretches=("key", "size"), km=("km", "sum"),
+                                    trains_day=("trains_day", "median"), events=("events", "sum"),
+                                    days=("days", "sum"), ev_hours=("ev_hours", "sum"), ev_delay=("ev_delay", "sum"))
+    grp["events_per_km_year"] = grp.events / (d.groupby("dominant").apply(lambda g: (g.km * g.days).sum()) / 365)
+    grp["hours_per_event"] = grp.ev_hours / grp.events
+    grp["delay_min_per_event"] = grp.ev_delay / grp.events
+    res["groups"] = grp.reset_index().to_dict("records")
+    res["n_stretches"] = len(d)
+    res["n_events"] = int(d.events.sum())
+    res["min_signals"] = min_signals
+    res["definition"] = {"min_gain": MIN_GAIN, "min_trains": MIN_TRAINS, "min_day_trains": MIN_DAY_TRAINS}
+    (RES / "infra_failure_rates.json").write_text(json.dumps(res, indent=2, default=float))
+    print(nb.summary().tables[1])
+    print(grp.to_string())
+    print(json.dumps({k: res[k] for k in ("poisson", "negbin")}, indent=1))
+    return res, d
+
+
+if __name__ == "__main__":
+    {"events": events, "legs": legs, "fit": fit, "segments": segment_technology}[sys.argv[1]]()
