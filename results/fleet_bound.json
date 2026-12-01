@@ -1,0 +1,92 @@
+{
+  "BASE": {
+    "pax_delay_min_day": 11373010.53351757,
+    "saved_day": 0.0,
+    "pax_punct": 0.6235306532762223,
+    "punct_FV": 0.4837460156263414
+  },
+  "RENEW-ALL": {
+    "pax_delay_min_day": 11200754.201840395,
+    "saved_day": 172256.33167717195,
+    "pax_punct": 0.6246152491335271,
+    "punct_FV": 0.4853639052571375
+  },
+  "RENEW-Fernverkehr IC/EC": {
+    "pax_delay_min_day": 11373487.936467336,
+    "saved_day": -477.4029497690305,
+    "pax_punct": 0.623409796830215,
+    "punct_FV": 0.48360333471122724,
+    "vehicles": 44.71107778732037,
+    "capex_meur": 894.2215557464074,
+    "annual_cost_meur": 38.29885007116768
+  },
+  "RENEW-Fernverkehr ICE": {
+    "pax_delay_min_day": 11281778.722525364,
+    "saved_day": 91231.81099220569,
+    "pax_punct": 0.6241709141416683,
+    "punct_FV": 0.48535719048926546,
+    "vehicles": 80.94566112989502,
+    "capex_meur": 2833.0981395463255,
+    "annual_cost_meur": 121.33950494273212
+  },
+  "RENEW-RE/RB ME": {
+    "pax_delay_min_day": 11379386.150729457,
+    "saved_day": -6375.617211888467,
+    "pax_punct": 0.6233734447980828,
+    "punct_FV": 0.4834040657689667,
+    "vehicles": 24.0,
+    "capex_meur": 240.0,
+    "annual_cost_meur": 10.279023087749103
+  },
+  "RENEW-RE/RB NWB": {
+    "pax_delay_min_day": 11358720.633516794,
+    "saved_day": 14289.900000776126,
+    "pax_punct": 0.6237984920501085,
+    "punct_FV": 0.4839797713726777,
+    "vehicles": 11.0,
+    "capex_meur": 110.0,
+    "annual_cost_meur": 4.711218915218339
+  },
+  "RENEW-RE/RB RB": {
+    "pax_delay_min_day": 11356217.582761161,
+    "saved_day": 16792.950756408507,
+    "pax_punct": 0.6235905250971164,
+    "punct_FV": 0.48365167406662174,
+    "vehicles": 29.704755415775175,
+    "capex_meur": 297.04755415775173,
+    "annual_cost_meur": 12.722327780612217
+  },
+  "RENEW-RE/RB RE": {
+    "pax_delay_min_day": 11348975.25675947,
+    "saved_day": 24035.276758099888,
+    "pax_punct": 0.6235318638276045,
+    "punct_FV": 0.4837017657694645,
+    "vehicles": 71.27726902294367,
+    "capex_meur": 712.7726902294366,
+    "annual_cost_meur": 30.52752891327258
+  },
+  "RENEW-RE/RB VIA": {
+    "pax_delay_min_day": 11372481.3091313,
+    "saved_day": 529.224386268567,
+    "pax_punct": 0.6235068302286101,
+    "punct_FV": 0.48375036860029325,
+    "vehicles": 13.856393062643324,
+    "capex_meur": 138.56393062643323,
+    "annual_cost_meur": 5.934591008493218
+  },
+  "RENEW-S-Bahn S": {
+    "pax_delay_min_day": 11353304.275333203,
+    "saved_day": 19706.258184366237,
+    "pax_punct": 0.6236903323272485,
+    "punct_FV": 0.48412092246885424,
+    "vehicles": 37.29690384037729,
+    "capex_meur": 298.3752307230183,
+    "annual_cost_meur": 12.779191189226545
+  },
+  "NO-VEH-FAIL": {
+    "pax_delay_min_day": 9742996.534212368,
+    "saved_day": 1630013.9993051998,
+    "pax_punct": 0.6315181087258812,
+    "punct_FV": 0.4947128082314169
+  }
+}
